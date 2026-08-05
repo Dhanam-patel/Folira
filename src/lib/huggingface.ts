@@ -31,13 +31,7 @@ export async function callHuggingFace(
           content: prompt,
         },
       ],
-      model: `${model}:fastest`,
-      parameters: {
-        max_new_tokens: 2048,
-        temperature: 0.3,
-        return_full_text: false,
-        do_sample: true,
-      },
+      model: `${model}:fastest`
     });
 
     let text = "";
