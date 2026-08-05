@@ -31,8 +31,8 @@ export function OtherSection() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
-              tab === t.id ? 'bg-brand-600 text-white shadow-blue' : 'bg-white text-dark-700 border border-dark-200/50 hover:bg-dark-50'
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-bento transition-all ${
+              tab === t.id ? 'bg-primary text-white shadow-glow-subtle' : 'bg-surface-high text-text-secondary border border-outline hover:bg-dark-50'
             }`}
           >
             {t.icon}
@@ -73,30 +73,30 @@ function CertificationsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Certification</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Award size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No certifications added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No certifications added yet.</p>
         </div>
       )}
       {items.map(cert => (
-        <div key={cert.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={cert.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === cert.id ? null : cert.id)}>
-            <div className="w-8 h-8 rounded-lg bg-accent-50 flex items-center justify-center">
-              <Award size={14} className="text-accent-500" />
+            <div className="w-8 h-8 rounded-bento bg-surface-highest flex items-center justify-center">
+              <Award size={14} className="text-primary" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{cert.name || 'New Certification'}</p>
-              <p className="text-xs text-dark-700/50">{cert.issuer}</p>
+              <p className="text-sm font-bold text-text-primary">{cert.name || 'New Certification'}</p>
+              <p className="text-xs text-text-secondary/50">{cert.issuer}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ certifications: items.filter(c => c.id !== cert.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ certifications: items.filter(c => c.id !== cert.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === cert.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === cert.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === cert.id && (
-            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-outline pt-4">
               <Input label="Name" value={cert.name} onChange={e => update(cert.id, 'name', e.target.value)} placeholder="AWS Solutions Architect" />
               <Input label="Issuer" value={cert.issuer} onChange={e => update(cert.id, 'issuer', e.target.value)} placeholder="Amazon Web Services" />
               <Input label="Date" type="month" value={cert.date} onChange={e => update(cert.id, 'date', e.target.value)} />
@@ -124,13 +124,13 @@ function AchievementsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Achievement</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Award size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No achievements added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No achievements added yet.</p>
         </div>
       )}
       {items.map(a => (
-        <div key={a.id} className="bg-white border border-dark-200/50 rounded-2xl p-5 shadow-card">
+        <div key={a.id} className="bg-surface-high border border-outline rounded-bento p-5 shadow-bento">
           <div className="grid grid-cols-2 gap-3">
             <Input label="Title" value={a.title} onChange={e => update(a.id, 'title', e.target.value)} placeholder="Dean's List" className="col-span-2" />
             <Input label="Issuer" value={a.issuer} onChange={e => update(a.id, 'issuer', e.target.value)} placeholder="University" />
@@ -164,30 +164,30 @@ function HackathonsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Hackathon</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Code2 size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No hackathons added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No hackathons added yet.</p>
         </div>
       )}
       {items.map(h => (
-        <div key={h.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={h.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === h.id ? null : h.id)}>
-            <div className="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center">
-              <Code2 size={14} className="text-brand-500" />
+            <div className="w-8 h-8 rounded-bento bg-surface-highest flex items-center justify-center">
+              <Code2 size={14} className="text-primary" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{h.name || 'New Hackathon'}</p>
-              <p className="text-xs text-dark-700/50">{h.placement ? `${h.placement} · ` : ''}{h.date}</p>
+              <p className="text-sm font-bold text-text-primary">{h.name || 'New Hackathon'}</p>
+              <p className="text-xs text-text-secondary/50">{h.placement ? `${h.placement} · ` : ''}{h.date}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ hackathons: items.filter(x => x.id !== h.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ hackathons: items.filter(x => x.id !== h.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === h.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === h.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === h.id && (
-            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-outline pt-4">
               <Input label="Hackathon Name" value={h.name} onChange={e => update(h.id, 'name', e.target.value)} placeholder="HackMIT 2024" />
               <Input label="Organizer" value={h.organizer} onChange={e => update(h.id, 'organizer', e.target.value)} placeholder="MIT" />
               <Input label="Date" type="month" value={h.date} onChange={e => update(h.id, 'date', e.target.value)} />
@@ -221,30 +221,30 @@ function LeadershipPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Leadership Role</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Users size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No leadership roles added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No leadership roles added yet.</p>
         </div>
       )}
       {items.map(l => (
-        <div key={l.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={l.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === l.id ? null : l.id)}>
-            <div className="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center">
-              <Users size={14} className="text-brand-500" />
+            <div className="w-8 h-8 rounded-bento bg-surface-highest flex items-center justify-center">
+              <Users size={14} className="text-primary" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{l.title || 'New Leadership Role'}</p>
-              <p className="text-xs text-dark-700/50">{l.organization}</p>
+              <p className="text-sm font-bold text-text-primary">{l.title || 'New Leadership Role'}</p>
+              <p className="text-xs text-text-secondary/50">{l.organization}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ leadership: items.filter(x => x.id !== l.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ leadership: items.filter(x => x.id !== l.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === l.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === l.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === l.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Title" value={l.title} onChange={e => update(l.id, 'title', e.target.value)} placeholder="President, Tech Lead…" />
                 <Input label="Organization" value={l.organization} onChange={e => update(l.id, 'organization', e.target.value)} placeholder="Club, Non-profit…" />
@@ -253,7 +253,7 @@ function LeadershipPanel() {
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" id={`cur-l-${l.id}`} checked={l.current} onChange={e => update(l.id, 'current', e.target.checked)} className="rounded accent-brand-600" />
-                <label htmlFor={`cur-l-${l.id}`} className="text-xs font-medium text-dark-700">Currently active</label>
+                <label htmlFor={`cur-l-${l.id}`} className="text-xs font-medium text-text-secondary">Currently active</label>
               </div>
               <Textarea label="Description" value={l.description} onChange={e => update(l.id, 'description', e.target.value)} rows={2} placeholder="Describe your role and responsibilities…" />
               <TagInput label="Key Achievements" tags={l.achievements} onAdd={t => update(l.id, 'achievements', [...l.achievements, t])} onRemove={t => update(l.id, 'achievements', l.achievements.filter(x => x !== t))} placeholder="Increased membership 50%, Organized 10+ events…" />
@@ -283,30 +283,30 @@ function VolunteeringPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Volunteer Role</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Heart size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No volunteer work added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No volunteer work added yet.</p>
         </div>
       )}
       {items.map(v => (
-        <div key={v.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={v.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === v.id ? null : v.id)}>
-            <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-red-50 flex items-center justify-center">
               <Heart size={14} className="text-red-400" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{v.role || 'New Volunteer Role'}</p>
-              <p className="text-xs text-dark-700/50">{v.organization}</p>
+              <p className="text-sm font-bold text-text-primary">{v.role || 'New Volunteer Role'}</p>
+              <p className="text-xs text-text-secondary/50">{v.organization}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ volunteering: items.filter(x => x.id !== v.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ volunteering: items.filter(x => x.id !== v.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === v.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === v.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === v.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Role" value={v.role} onChange={e => update(v.id, 'role', e.target.value)} placeholder="Volunteer Tutor, Mentor…" />
                 <Input label="Organization" value={v.organization} onChange={e => update(v.id, 'organization', e.target.value)} placeholder=" charity, Non-profit…" />
@@ -315,7 +315,7 @@ function VolunteeringPanel() {
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" id={`cur-v-${v.id}`} checked={v.current} onChange={e => update(v.id, 'current', e.target.checked)} className="rounded accent-brand-600" />
-                <label htmlFor={`cur-v-${v.id}`} className="text-xs font-medium text-dark-700">Ongoing</label>
+                <label htmlFor={`cur-v-${v.id}`} className="text-xs font-medium text-text-secondary">Ongoing</label>
               </div>
               <Textarea label="Description" value={v.description} onChange={e => update(v.id, 'description', e.target.value)} rows={2} placeholder="What did you do?" />
               <Input label="Impact" value={v.impact} onChange={e => update(v.id, 'impact', e.target.value)} placeholder="Tutored 20 students, Raised $5k… " />
@@ -345,30 +345,30 @@ function PublicationsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Publication</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <BookOpen size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No publications added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No publications added yet.</p>
         </div>
       )}
       {items.map(p => (
-        <div key={p.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={p.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === p.id ? null : p.id)}>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-emerald-50 flex items-center justify-center">
               <BookOpen size={14} className="text-emerald-500" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{p.title || 'New Publication'}</p>
-              <p className="text-xs text-dark-700/50">{p.journal}</p>
+              <p className="text-sm font-bold text-text-primary">{p.title || 'New Publication'}</p>
+              <p className="text-xs text-text-secondary/50">{p.journal}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ publications: items.filter(x => x.id !== p.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ publications: items.filter(x => x.id !== p.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === p.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === p.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === p.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <Input label="Title" value={p.title} onChange={e => update(p.id, 'title', e.target.value)} placeholder="Publication title" className="col-span-2" />
               <Input label="Journal / Conference" value={p.journal} onChange={e => update(p.id, 'journal', e.target.value)} placeholder="Nature, IEEE, ACM…" />
               <Input label="Date" type="month" value={p.date} onChange={e => update(p.id, 'date', e.target.value)} />
@@ -402,30 +402,30 @@ function ResearchPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Research</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Lightbulb size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No research experience added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No research experience added yet.</p>
         </div>
       )}
       {items.map(r => (
-        <div key={r.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={r.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === r.id ? null : r.id)}>
-            <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-purple-50 flex items-center justify-center">
               <Lightbulb size={14} className="text-purple-500" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{r.title || 'New Research'}</p>
-              <p className="text-xs text-dark-700/50">{r.institution}</p>
+              <p className="text-sm font-bold text-text-primary">{r.title || 'New Research'}</p>
+              <p className="text-xs text-text-secondary/50">{r.institution}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ research: items.filter(x => x.id !== r.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ research: items.filter(x => x.id !== r.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === r.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === r.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === r.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <Input label="Research Title" value={r.title} onChange={e => update(r.id, 'title', e.target.value)} placeholder="Machine Learning for X…" />
               <Input label="Institution" value={r.institution} onChange={e => update(r.id, 'institution', e.target.value)} placeholder="University Lab, Research Institute…" />
               <Input label="Role" value={r.role} onChange={e => update(r.id, 'role', e.target.value)} placeholder="Research Assistant, Lead Investigator…" />
@@ -461,30 +461,30 @@ function PatentsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Patent</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Shield size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No patents added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No patents added yet.</p>
         </div>
       )}
       {items.map(p => (
-        <div key={p.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={p.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === p.id ? null : p.id)}>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-amber-50 flex items-center justify-center">
               <Shield size={14} className="text-amber-600" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{p.title || 'New Patent'}</p>
-              <p className="text-xs text-dark-700/50">{p.status}</p>
+              <p className="text-sm font-bold text-text-primary">{p.title || 'New Patent'}</p>
+              <p className="text-xs text-text-secondary/50">{p.status}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ patents: items.filter(x => x.id !== p.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ patents: items.filter(x => x.id !== p.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === p.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === p.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === p.id && (
-            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 grid grid-cols-2 gap-3 border-t border-outline pt-4">
               <Input label="Title" value={p.title} onChange={e => update(p.id, 'title', e.target.value)} placeholder="Patent title" className="col-span-2" />
               <Input label="Patent Number" value={p.number} onChange={e => update(p.id, 'number', e.target.value)} placeholder="US12345678" />
               <Input label="Date" type="month" value={p.date} onChange={e => update(p.id, 'date', e.target.value)} />
@@ -516,30 +516,30 @@ function OpenSourcePanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Contribution</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Globe size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No open source contributions added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No open source contributions added yet.</p>
         </div>
       )}
       {items.map(o => (
-        <div key={o.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={o.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === o.id ? null : o.id)}>
-            <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-gray-100 flex items-center justify-center">
               <Globe size={14} className="text-gray-600" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{o.project || 'New Contribution'}</p>
-              <p className="text-xs text-dark-700/50">{o.organization}</p>
+              <p className="text-sm font-bold text-text-primary">{o.project || 'New Contribution'}</p>
+              <p className="text-xs text-text-secondary/50">{o.organization}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ opensource: items.filter(x => x.id !== o.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ opensource: items.filter(x => x.id !== o.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === o.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === o.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === o.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <Input label="Project" value={o.project} onChange={e => update(o.id, 'project', e.target.value)} placeholder="React, TensorFlow, VS Code…" />
               <Input label="Organization" value={o.organization} onChange={e => update(o.id, 'organization', e.target.value)} placeholder="Meta, Google, Microsoft…" />
               <Input label="URL" value={o.url} onChange={e => update(o.id, 'url', e.target.value)} placeholder="https://github.com/…" />
@@ -575,30 +575,30 @@ function MembershipsPanel() {
     <div className="space-y-3">
       <div className="flex justify-end"><Button size="sm" onClick={add}><Plus size={13} /> Add Membership</Button></div>
       {items.length === 0 && (
-        <div className="border-2 border-dashed border-brand-200 bg-brand-50/50 rounded-2xl p-10 text-center">
+        <div className="border-2 border-dashed border-primary/50 bg-surface-highest/50 rounded-bento p-10 text-center">
           <Briefcase size={28} className="mx-auto mb-2 text-brand-300" />
-          <p className="text-sm text-dark-700/50 font-medium">No memberships added yet.</p>
+          <p className="text-sm text-text-secondary/50 font-medium">No memberships added yet.</p>
         </div>
       )}
       {items.map(m => (
-        <div key={m.id} className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+        <div key={m.id} className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
           <div className="flex items-center gap-3 px-5 py-3.5 cursor-pointer hover:bg-dark-50" onClick={() => setExpanded(expanded === m.id ? null : m.id)}>
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-bento bg-indigo-50 flex items-center justify-center">
               <Briefcase size={14} className="text-indigo-500" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-bold text-dark-900">{m.organization || 'New Membership'}</p>
-              <p className="text-xs text-dark-700/50">{m.role}</p>
+              <p className="text-sm font-bold text-text-primary">{m.organization || 'New Membership'}</p>
+              <p className="text-xs text-text-secondary/50">{m.role}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={e => { e.stopPropagation(); updateProfile({ memberships: items.filter(x => x.id !== m.id) }); }} className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-red-500 hover:bg-red-50">
+              <button onClick={e => { e.stopPropagation(); updateProfile({ memberships: items.filter(x => x.id !== m.id) }); }} className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-red-500 hover:bg-red-50">
                 <Trash2 size={13} />
               </button>
-              {expanded === m.id ? <ChevronUp size={14} className="text-dark-700/40" /> : <ChevronDown size={14} className="text-dark-700/40" />}
+              {expanded === m.id ? <ChevronUp size={14} className="text-text-secondary/40" /> : <ChevronDown size={14} className="text-text-secondary/40" />}
             </div>
           </div>
           {expanded === m.id && (
-            <div className="px-5 pb-4 space-y-3 border-t border-dark-200/30 pt-4">
+            <div className="px-5 pb-4 space-y-3 border-t border-outline pt-4">
               <Input label="Organization" value={m.organization} onChange={e => update(m.id, 'organization', e.target.value)} placeholder="ACM, IEEE, Tau Beta Pi…" />
               <Input label="Role" value={m.role} onChange={e => update(m.id, 'role', e.target.value)} placeholder="Member, Student Chair, President…" />
               <div className="grid grid-cols-2 gap-3">

@@ -25,9 +25,9 @@ export function SkillsSection() {
       <SectionHeader
         title="Skills"
         description="Organize your technical and professional skills."
-        action={<span className="text-xs font-bold text-brand-600 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">{total} skills</span>}
+        action={<span className="text-xs font-bold text-primary bg-surface-highest border border-primary/30 px-3 py-1 rounded-sm">{total} skills</span>}
       />
-      <div className="bg-white rounded-2xl border border-dark-200/50 shadow-card p-6 space-y-5">
+      <div className="bg-surface-high rounded-bento border border-outline shadow-bento p-6 space-y-5">
         {SKILL_GROUPS.map(group => (
           <TagInput
             key={group.key}
@@ -38,9 +38,9 @@ export function SkillsSection() {
             placeholder={group.placeholder}
           />
         ))}
-        <div className="p-4 bg-brand-50 rounded-xl border border-brand-100">
-          <p className="text-xs text-brand-700 font-semibold mb-0.5">Tip: Use comma or Enter to add multiple skills</p>
-          <p className="text-xs text-brand-600/70">Be specific — "React.js" is better than "JavaScript frameworks".</p>
+        <div className="p-4 bg-surface-highest rounded-bento border border-primary/30">
+          <p className="text-xs text-primary font-semibold mb-0.5">Tip: Use comma or Enter to add multiple skills</p>
+          <p className="text-xs text-primary/70">Be specific — "React.js" is better than "JavaScript frameworks".</p>
         </div>
       </div>
     </div>

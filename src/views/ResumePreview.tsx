@@ -1,16 +1,19 @@
 import { useState, useRef } from 'react';
-import { Download, ToggleLeft, ToggleRight, GripVertical, FileText, Plus, Trash2, Briefcase, ChevronDown } from 'lucide-react';
+import { Download, ToggleLeft, ToggleRight, GripVertical, FileText, Copy, Save } from 'lucide-react';
+import { Input, Button } from '../components/ui';
 import { useProfile, useSectionConfig } from '../context/ProfileContext';
 import { SectionKey, SECTION_LABELS } from '../types/resume';
 import { HarvardResume } from './resume/HarvardResume';
 
 export function ResumePreview() {
-  const { profile, currentResume, setCurrentResume, resumes, deleteResume } = useProfile();
+  const { profile, currentResume, setCurrentResume, addResume } = useProfile();
   const { toggleSection, reorderSections } = useSectionConfig();
   const printRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState<SectionKey | null>(null);
   const [dragOver, setDragOver] = useState<SectionKey | null>(null);
-  const [showResumeList, setShowResumeList] = useState(false);
+
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [newResumeName, setNewResumeName] = useState('');
 
   const visibleSections = currentResume.sectionOrder.filter(
     s => !currentResume.hiddenSections.includes(s)
@@ -33,78 +36,31 @@ export function ResumePreview() {
     window.print();
   };
 
+  const handleDuplicate = () => {
+    if (!newResumeName.trim()) return;
+    const duplicated = addResume(
+      newResumeName.trim(),
+      currentResume.jobDescription,
+      currentResume.aiAnalysis,
+      currentResume.scores,
+      currentResume.tailoredContent
+    );
+    setCurrentResume(duplicated);
+    setShowSaveModal(false);
+    setNewResumeName('');
+  };
+
   return (
-    <div className="flex-1 flex overflow-hidden bg-[#f0f4ff] print:block print:overflow-visible print:bg-white">
+    <div className="flex-1 flex overflow-hidden bg-surface print:block print:overflow-visible print:bg-surface-high">
       {/* Section controls */}
-      <div className="w-52 bg-white border-r border-dark-200/50 flex-shrink-0 flex flex-col print:hidden">
-        {/* Resume Selector */}
-        <div className="p-4 border-b border-dark-200/30">
-          <div className="relative">
-            <button
-              onClick={() => setShowResumeList(!showResumeList)}
-              className="w-full flex items-center justify-between px-3 py-2.5 bg-dark-50 hover:bg-dark-100 rounded-xl transition-colors"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <FileText size={14} className="text-brand-500 flex-shrink-0" />
-                <span className="text-xs font-semibold text-dark-900 truncate">
-                  {currentResume.name}
-                </span>
-              </div>
-              <ChevronDown size={14} className={`text-dark-700/40 flex-shrink-0 transition-transform ${showResumeList ? 'rotate-180' : ''}`} />
-            </button>
+      <div className="w-52 bg-surface-high border-r border-outline flex-shrink-0 flex flex-col print:hidden">
 
-            {showResumeList && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-dark-200/50 rounded-xl shadow-card-lg z-50 max-h-64 overflow-y-auto">
-                {resumes.map(r => (
-                  <button
-                    key={r.id}
-                    onClick={() => {
-                      setCurrentResume(r);
-                      setShowResumeList(false);
-                    }}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 hover:bg-dark-50 transition-colors ${
-                      currentResume.id === r.id ? 'bg-brand-50' : ''
-                    }`}
-                  >
-                    <Briefcase size={12} className={currentResume.id === r.id ? 'text-brand-500' : 'text-dark-700/40'} />
-                    <div className="flex-1 min-w-0 text-left">
-                      <p className="text-xs font-medium text-dark-900 truncate">{r.name}</p>
-                      {r.jobDescription && (
-                        <p className="text-[10px] text-dark-700/40 truncate">
-                          {r.jobDescription.split('\n')[0].slice(0, 30)}...
-                        </p>
-                      )}
-                    </div>
-                    {resumes.length > 1 && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteResume(r.id);
-                        }}
-                        className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-50 rounded transition-opacity"
-                        title="Delete resume"
-                      >
-                        <Trash2 size={12} className="text-red-400 hover:text-red-500" />
-                      </button>
-                    )}
-                  </button>
-                ))}
-                <div className="border-t border-dark-200/30 p-2">
-                  <p className="text-[10px] text-dark-700/50 text-center">
-                    {resumes.length} resume{resumes.length !== 1 ? 's' : ''} saved
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="p-4 border-b border-dark-200/30">
+        <div className="p-4 border-b border-outline">
           <div className="flex items-center gap-2">
-            <FileText size={14} className="text-brand-500" />
-            <h3 className="text-xs font-bold text-dark-900 uppercase tracking-wide">Sections</h3>
+            <FileText size={14} className="text-primary" />
+            <h3 className="text-xs font-bold text-text-primary uppercase tracking-wide">Sections</h3>
           </div>
-          <p className="text-[10px] text-dark-700/50 mt-1">Drag to reorder · toggle on/off</p>
+          <p className="text-[10px] text-text-secondary/50 mt-1">Drag to reorder · toggle on/off</p>
         </div>
 
         <div className="flex-1 overflow-y-auto p-3 space-y-1">
@@ -120,19 +76,19 @@ export function ResumePreview() {
                 onDragOver={e => handleDragOver(e, key)}
                 onDrop={() => handleDrop(key)}
                 onDragEnd={() => { setDragging(null); setDragOver(null); }}
-                className={`flex items-center gap-2 px-2.5 py-2 rounded-xl cursor-move transition-all group ${
-                  isDragOver ? 'border-2 border-brand-400 bg-brand-50' :
+                className={`flex items-center gap-2 px-2.5 py-2 rounded-bento cursor-move transition-all group ${
+                  isDragOver ? 'border-2 border-primary bg-surface-highest' :
                   dragging === key ? 'opacity-40' :
-                  'border border-transparent hover:border-dark-200/50 hover:bg-dark-50'
+                  'border border-transparent hover:border-outline hover:bg-dark-50'
                 } ${isHidden ? 'opacity-40' : ''}`}
               >
-                <GripVertical size={11} className="text-dark-700/30 flex-shrink-0" />
-                <span className={`flex-1 text-xs font-medium truncate ${isHidden ? 'text-dark-700/30' : 'text-dark-700'}`}>
+                <GripVertical size={11} className="text-text-secondary/30 flex-shrink-0" />
+                <span className={`flex-1 text-xs font-medium truncate ${isHidden ? 'text-text-secondary/30' : 'text-text-secondary'}`}>
                   {SECTION_LABELS[key]}
                 </span>
                 <button
                   onClick={() => toggleSection(key)}
-                  className={`flex-shrink-0 transition-colors ${isHidden ? 'text-dark-700/20 hover:text-dark-700/50' : 'text-brand-500 hover:text-brand-700'}`}
+                  className={`flex-shrink-0 transition-colors ${isHidden ? 'text-text-secondary/20 hover:text-text-secondary/50' : 'text-primary hover:text-primary'}`}
                 >
                   {isHidden ? <ToggleLeft size={16} /> : <ToggleRight size={16} />}
                 </button>
@@ -141,26 +97,62 @@ export function ResumePreview() {
           })}
         </div>
 
-        <div className="p-3 border-t border-dark-200/30 space-y-2">
+        <div className="p-3 border-t border-outline space-y-2">
+          <button
+            onClick={() => { setNewResumeName(`${currentResume.name} (Copy)`); setShowSaveModal(true); }}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-surface-highest border border-outline text-text-primary hover:text-primary hover:border-primary/50 text-xs font-bold rounded-bento transition-colors"
+          >
+            <Copy size={13} />
+            Save as New Version
+          </button>
           <button
             onClick={handlePrint}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-dark-900 text-white text-xs font-bold rounded-xl hover:bg-dark-800 transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-surface-lowest text-white text-xs font-bold rounded-bento hover:bg-surface transition-colors"
           >
             <Download size={13} />
             Download PDF
           </button>
-          <p className="text-[10px] text-dark-700/40 text-center">Print dialog → Save as PDF</p>
+          <p className="text-[10px] text-text-secondary/40 text-center">Print dialog → Save as PDF</p>
         </div>
       </div>
 
       {/* Resume canvas */}
-      <div className="flex-1 overflow-y-auto bg-dark-100/50 print:block print:overflow-visible print:bg-white">
+      <div className="flex-1 overflow-y-auto bg-surface-highest/50 print:block print:overflow-visible print:bg-surface-high">
         <div className="py-8 flex justify-center min-h-full print:py-0 print:block print:min-h-0">
           <div ref={printRef} className="print-area drop-shadow-xl print:shadow-none print:w-full">
-            <HarvardResume profile={profile} sectionOrder={visibleSections} />
+            <HarvardResume profile={profile} sectionOrder={visibleSections} tailoredContent={currentResume.tailoredContent} />
           </div>
         </div>
       </div>
+
+      {/* Save New Version Modal */}
+      {showSaveModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
+          <div className="bg-surface-high rounded-bento p-6 w-full max-w-md shadow-bento border border-outline">
+            <h3 className="text-sm font-bold text-text-primary mb-4 flex items-center gap-2">
+              <Copy size={16} className="text-primary" />
+              Save as New Version
+            </h3>
+            <p className="text-xs text-text-secondary/60 mb-5">
+              Save your current section ordering and layout as a brand new resume version.
+            </p>
+            <Input
+              label="New Resume Name"
+              value={newResumeName}
+              onChange={e => setNewResumeName(e.target.value)}
+              placeholder="e.g., Alternate Layout"
+              autoFocus
+            />
+            <div className="flex items-center gap-3 mt-6">
+              <Button onClick={handleDuplicate} disabled={!newResumeName.trim()} className="flex-1 justify-center">
+                <Save size={14} />
+                Save Version
+              </Button>
+              <Button variant="secondary" onClick={() => setShowSaveModal(false)}>Cancel</Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

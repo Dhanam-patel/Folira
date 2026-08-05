@@ -1,9 +1,10 @@
 import { Profile } from '../../types/profile';
-import { SectionKey } from '../../types/resume';
+import { SectionKey, TailoredResumeContent } from '../../types/resume';
 
 interface Props {
   profile: Profile;
   sectionOrder: SectionKey[];
+  tailoredContent?: TailoredResumeContent | null;
 }
 
 function formatDate(d?: string): string {
@@ -24,8 +25,9 @@ function formatRange(start?: string, end?: string, current?: boolean): string {
   return `${s} – ${e}`;
 }
 
-export function HarvardResume({ profile, sectionOrder }: Props) {
+export function HarvardResume({ profile, sectionOrder, tailoredContent }: Props) {
   const p = profile.personal;
+  const summary = tailoredContent?.summary || p.summary;
 
   const links = [
     p.email,
@@ -44,18 +46,18 @@ export function HarvardResume({ profile, sectionOrder }: Props) {
         {p.location && <p style={{ fontSize: '9.5pt', color: '#333' }}>{p.location}</p>}
       </div>
 
-      {p.summary && (
+      {summary && (
         <div style={{ marginBottom: '10px' }}>
-          <p style={{ fontSize: '10.5pt', lineHeight: '1.5', textAlign: 'justify' }}>{p.summary}</p>
+          <p style={{ fontSize: '10.5pt', lineHeight: '1.5', textAlign: 'justify' }}>{summary}</p>
         </div>
       )}
 
       {sectionOrder.map(key => {
         switch (key) {
           case 'education': return <EducationSection key={key} profile={profile} />;
-          case 'experience': return <ExperienceSection key={key} profile={profile} />;
-          case 'projects': return <ProjectsSection key={key} profile={profile} />;
-          case 'skills': return <SkillsSection key={key} profile={profile} />;
+          case 'experience': return <ExperienceSection key={key} profile={profile} tailoredContent={tailoredContent} />;
+          case 'projects': return <ProjectsSection key={key} profile={profile} tailoredContent={tailoredContent} />;
+          case 'skills': return <SkillsSection key={key} profile={profile} tailoredContent={tailoredContent} />;
           case 'certifications': return <CertificationsSection key={key} profile={profile} />;
           case 'achievements': return <AchievementsSection key={key} profile={profile} />;
           case 'hackathons': return <HackathonsSection key={key} profile={profile} />;
@@ -118,66 +120,84 @@ function EducationSection({ profile }: { profile: Profile }) {
   );
 }
 
-function ExperienceSection({ profile }: { profile: Profile }) {
+function ExperienceSection({ profile, tailoredContent }: { profile: Profile, tailoredContent?: TailoredResumeContent | null }) {
   if (!profile.experience.length) return null;
   return (
     <div>
       <SectionDivider title="Experience" />
-      {profile.experience.map(exp => (
-        <div key={exp.id} style={{ marginBottom: '10px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontWeight: 'bold', fontSize: '10.5pt' }}>{exp.role}</span>
-            <span style={{ fontSize: '10pt' }}>{formatRange(exp.startDate, exp.endDate, exp.current)}</span>
+      {profile.experience.map(exp => {
+        const tailored = tailoredContent?.experienceHighlights.find(h => h.id === exp.id);
+        const responsibilities = tailored?.tailoredBullets || exp.responsibilities;
+        
+        return (
+          <div key={exp.id} style={{ marginBottom: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <span style={{ fontWeight: 'bold', fontSize: '10.5pt' }}>{exp.role}</span>
+              <span style={{ fontSize: '10pt' }}>{formatRange(exp.startDate, exp.endDate, exp.current)}</span>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <span style={{ fontStyle: 'italic', fontSize: '10pt' }}>{exp.company}</span>
+              <span style={{ fontSize: '10pt' }}>{exp.location}</span>
+            </div>
+            <ul style={{ marginTop: '3px', paddingLeft: '16px', marginBottom: 0 }}>
+              {responsibilities.filter(Boolean).map((r, i) => (
+                <li key={i} style={{ fontSize: '10pt', marginBottom: '1px', lineHeight: '1.4' }}>{r}</li>
+              ))}
+            </ul>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontStyle: 'italic', fontSize: '10pt' }}>{exp.company}</span>
-            <span style={{ fontSize: '10pt' }}>{exp.location}</span>
-          </div>
-          <ul style={{ marginTop: '3px', paddingLeft: '16px', marginBottom: 0 }}>
-            {exp.responsibilities.filter(Boolean).map((r, i) => (
-              <li key={i} style={{ fontSize: '10pt', marginBottom: '1px', lineHeight: '1.4' }}>{r}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
 
-function ProjectsSection({ profile }: { profile: Profile }) {
+function ProjectsSection({ profile, tailoredContent }: { profile: Profile, tailoredContent?: TailoredResumeContent | null }) {
   if (!profile.projects.length) return null;
   return (
     <div>
       <SectionDivider title="Projects" />
-      {profile.projects.map(proj => (
-        <div key={proj.id} style={{ marginBottom: '8px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontWeight: 'bold', fontSize: '10.5pt' }}>
-              {proj.name}
-              {(proj.demoUrl || proj.repoUrl) && (
-                <span style={{ fontWeight: 'normal', fontSize: '9.5pt', color: '#0066cc' }}>
-                  {proj.demoUrl ? ' Live' : ''}
-                  {proj.repoUrl ? (proj.demoUrl ? ' | Github' : ' Github') : ''}
-                </span>
+      {profile.projects.map(proj => {
+        const tailored = tailoredContent?.projectHighlights.find(h => h.id === proj.id);
+        const summary = tailored?.tailoredSummary || proj.summary;
+        const keyPoints = tailored?.keyPoints || [proj.outcomes].filter(Boolean);
+        
+        return (
+          <div key={proj.id} style={{ marginBottom: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <span style={{ fontWeight: 'bold', fontSize: '10.5pt' }}>
+                {proj.name}
+                {(proj.demoUrl || proj.repoUrl) && (
+                  <span style={{ fontWeight: 'normal', fontSize: '9.5pt', color: '#0066cc' }}>
+                    {proj.demoUrl ? ' Live' : ''}
+                    {proj.repoUrl ? (proj.demoUrl ? ' | Github' : ' Github') : ''}
+                  </span>
+                )}
+              </span>
+              {(proj.startDate || proj.endDate) && (
+                <span style={{ fontSize: '10pt' }}>{formatRange(proj.startDate, proj.endDate, proj.current)}</span>
               )}
-            </span>
-            {(proj.startDate || proj.endDate) && (
-              <span style={{ fontSize: '10pt' }}>{formatRange(proj.startDate, proj.endDate, proj.current)}</span>
-            )}
+            </div>
+            <ul style={{ marginTop: '2px', paddingLeft: '16px', marginBottom: 0 }}>
+              {summary && <li style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{summary}</li>}
+              {keyPoints.map((kp, i) => (
+                kp && kp !== summary ? <li key={i} style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{kp}</li> : null
+              ))}
+            </ul>
           </div>
-          <ul style={{ marginTop: '2px', paddingLeft: '16px', marginBottom: 0 }}>
-            {proj.summary && <li style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{proj.summary}</li>}
-            {proj.outcomes && proj.outcomes !== proj.summary && <li style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{proj.outcomes}</li>}
-          </ul>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
 
-function SkillsSection({ profile }: { profile: Profile }) {
+function SkillsSection({ profile, tailoredContent }: { profile: Profile, tailoredContent?: TailoredResumeContent | null }) {
   const s = profile.skills;
+  
+  // Create an explicit block for prioritized skills if tailored content recommends it
+  const prioritizedSkills = tailoredContent?.skillsToEmphasize || [];
+  
   const groups = [
+    ...(prioritizedSkills.length > 0 ? [{ label: 'Prioritized Skills', items: prioritizedSkills }] : []),
     { label: 'Languages', items: s.languages },
     { label: 'Frameworks & Technologies', items: [...s.frameworks, ...s.other] },
     { label: 'Developer Tools', items: [...s.tools, ...s.databases, ...s.cloud] },

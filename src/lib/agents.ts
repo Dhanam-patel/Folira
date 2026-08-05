@@ -8,6 +8,7 @@ import {
   ATSReview,
   RecruiterReview,
   QualityAudit,
+  TailoredResumeContent,
 } from '../types/resume';
 import { AIConfig } from '../types/ai';
 import { callGemini } from './gemini';
@@ -426,15 +427,7 @@ export async function runFullAnalysis(
   };
 }
 
-export interface TailoredResumeContent {
-  summary: string;
-  experienceHighlights: { id: string; tailoredBullets: string[] }[];
-  projectHighlights: { id: string; tailoredSummary: string; keyPoints: string[] }[];
-  skillsToEmphasize: string[];
-  suggestedFormatting: string[];
-}
 
-export type { TailoredResumeContent };
 
 export async function generateTailoredResume(
   config: AIConfig,

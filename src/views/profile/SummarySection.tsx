@@ -51,24 +51,24 @@ export function SummarySection() {
         description="Craft your elevator pitch with structured fields."
       />
 
-      <div className="bg-white border border-dark-200/50 rounded-2xl overflow-hidden shadow-card">
+      <div className="bg-surface-high border border-outline rounded-bento overflow-hidden shadow-bento">
         <div
           className="flex items-center gap-3 px-5 py-4 cursor-pointer hover:bg-dark-50 transition-colors"
           onClick={() => setExpanded(!expanded)}
         >
-          <div className="w-8 h-8 rounded-xl bg-brand-50 flex items-center justify-center flex-shrink-0">
-            <FileText size={15} className="text-brand-500" />
+          <div className="w-8 h-8 rounded-bento bg-surface-highest flex items-center justify-center flex-shrink-0">
+            <FileText size={15} className="text-primary" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <p className="text-sm font-bold text-dark-900">Summary Builder</p>
+              <p className="text-sm font-bold text-text-primary">Summary Builder</p>
               {hasContent && (
-                <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-sm">
                   Active
                 </span>
               )}
             </div>
-            <p className="text-xs text-dark-700/50 truncate mt-0.5">
+            <p className="text-xs text-text-secondary/50 truncate mt-0.5">
               {preview.length > 80 ? preview.slice(0, 80) + '…' : preview || 'Click to build your summary'}
             </p>
           </div>
@@ -78,21 +78,21 @@ export function SummarySection() {
                 e.stopPropagation();
                 syncRawText();
               }}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-dark-700/30 hover:text-brand-600 hover:bg-brand-50 transition-all"
+              className="w-7 h-7 rounded-bento flex items-center justify-center text-text-secondary/30 hover:text-primary hover:bg-surface-highest transition-all"
               title="Generate summary"
             >
               <Wand2 size={13} />
             </button>
             {expanded ? (
-              <ChevronUp size={15} className="text-dark-700/40" />
+              <ChevronUp size={15} className="text-text-secondary/40" />
             ) : (
-              <ChevronDown size={15} className="text-dark-700/40" />
+              <ChevronDown size={15} className="text-text-secondary/40" />
             )}
           </div>
         </div>
 
         {expanded && (
-          <div className="px-5 pb-5 space-y-4 border-t border-dark-200/30">
+          <div className="px-5 pb-5 space-y-4 border-t border-outline">
             <div className="pt-4">
               <Input
                 label="Professional Headline"
@@ -111,7 +111,7 @@ export function SummarySection() {
                 placeholder="5+ years"
               />
               <div className="flex items-end">
-                <p className="text-xs text-dark-700/50 pb-2">
+                <p className="text-xs text-text-secondary/50 pb-2">
                   Helps recruiters quickly gauge seniority
                 </p>
               </div>
@@ -142,11 +142,11 @@ export function SummarySection() {
               placeholder="Led team of 8 engineers, Reduced costs by 40%…"
             />
 
-            <div className="p-4 bg-brand-50 rounded-xl border border-brand-100">
-              <p className="text-xs text-brand-700 font-semibold mb-1">
+            <div className="p-4 bg-surface-highest rounded-bento border border-primary/30">
+              <p className="text-xs text-primary font-semibold mb-1">
                 Live Preview
               </p>
-              <p className="text-xs text-brand-600/80 leading-relaxed">
+              <p className="text-xs text-primary/80 leading-relaxed">
                 {generateRawText() || 'Your generated summary will appear here…'}
               </p>
             </div>

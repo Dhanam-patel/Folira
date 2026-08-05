@@ -68,7 +68,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     name: string,
     jobDescription: string,
     aiAnalysis?: ResumeVersion['aiAnalysis'],
-    scores?: ResumeVersion['scores']
+    scores?: ResumeVersion['scores'],
+    tailoredContent?: ResumeVersion['tailoredContent']
   ): ResumeVersion => {
     const newResume: ResumeVersion = {
       id: nanoid(),
@@ -78,6 +79,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       hiddenSections: [],
       aiAnalysis: aiAnalysis ?? null,
       scores: scores ?? null,
+      tailoredContent: tailoredContent ?? null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -148,6 +150,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       hidden_sections: currentResume.hiddenSections,
       ai_analysis: currentResume.aiAnalysis,
       scores: currentResume.scores,
+      tailored_content: currentResume.tailoredContent,
       updated_at: new Date().toISOString(),
     };
     if (currentResume.id) {

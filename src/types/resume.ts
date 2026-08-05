@@ -56,6 +56,14 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   memberships: 'Professional Memberships',
 };
 
+export interface TailoredResumeContent {
+  summary: string;
+  experienceHighlights: { id: string; tailoredBullets: string[] }[];
+  projectHighlights: { id: string; tailoredSummary: string; keyPoints: string[] }[];
+  skillsToEmphasize: string[];
+  suggestedFormatting: string[];
+}
+
 export interface ResumeVersion {
   id?: string;
   profileId?: string;
@@ -65,6 +73,7 @@ export interface ResumeVersion {
   hiddenSections: SectionKey[];
   aiAnalysis?: AIAnalysisResult | null;
   scores?: ResumeScores | null;
+  tailoredContent?: TailoredResumeContent | null;
   createdAt: string;
   updatedAt: string;
 }

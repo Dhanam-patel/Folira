@@ -10,7 +10,7 @@ export function PersonalSection() {
   return (
     <div className="space-y-6">
       <SectionHeader title="Personal Information" description="Your contact details and professional identity." />
-      <div className="bg-white rounded-2xl border border-dark-200/50 shadow-card p-6 space-y-5">
+      <div className="bg-surface-high rounded-bento border border-outline shadow-bento p-6 space-y-5">
         <div className="grid grid-cols-2 gap-4">
           <Input label="Full Name *"  value={p.name}      onChange={e => update('name', e.target.value)}      placeholder="Jane Smith" />
           <Input label="Email *"      type="email" value={p.email}  onChange={e => update('email', e.target.value)}  placeholder="jane@example.com" />

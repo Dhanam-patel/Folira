@@ -45,14 +45,14 @@ export function Settings() {
   ];
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#f0f4ff]">
+    <div className="flex-1 overflow-y-auto bg-surface">
       <div className="max-w-2xl mx-auto p-8 space-y-8">
 
         {/* AI Config */}
-        <div className="bg-white rounded-3xl border border-dark-200/50 shadow-card overflow-hidden">
-          <div className="px-7 py-5 border-b border-dark-200/30 bg-dark-900">
+        <div className="bg-surface-high rounded-bento border border-outline shadow-bento overflow-hidden">
+          <div className="px-7 py-5 border-b border-outline bg-surface-lowest">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center shadow-blue">
+              <div className="w-9 h-9 bg-primary rounded-bento flex items-center justify-center shadow-glow-subtle">
                 <Key size={16} className="text-white" />
               </div>
               <div>
@@ -69,17 +69,17 @@ export function Settings() {
                 <button
                   key={p.value}
                   onClick={() => setProvider(p.value)}
-                  className={`p-4 rounded-2xl border text-left transition-all ${
+                  className={`p-4 rounded-bento border text-left transition-all ${
                     config.provider === p.value
-                      ? 'border-brand-400 bg-brand-50 shadow-blue'
-                      : 'border-dark-200/50 hover:border-dark-200 bg-white hover:bg-dark-50'
+                      ? 'border-primary bg-surface-highest shadow-glow-subtle'
+                      : 'border-outline hover:border-outline bg-surface-high hover:bg-dark-50'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-2">{p.icon}</div>
-                  <p className={`text-xs font-bold ${config.provider === p.value ? 'text-brand-700' : 'text-dark-900'}`}>{p.label}</p>
-                  <p className="text-[10px] text-dark-700/50 mt-0.5">{p.desc}</p>
+                  <p className={`text-xs font-bold ${config.provider === p.value ? 'text-primary' : 'text-text-primary'}`}>{p.label}</p>
+                  <p className="text-[10px] text-text-secondary/50 mt-0.5">{p.desc}</p>
                   {config.provider === p.value && (
-                    <span className="inline-block mt-2 px-2 py-0.5 bg-brand-600 text-white text-[10px] rounded-md font-bold">Active</span>
+                    <span className="inline-block mt-2 px-2 py-0.5 bg-primary text-white text-[10px] rounded-md font-bold">Active</span>
                   )}
                 </button>
               ))}
@@ -87,9 +87,9 @@ export function Settings() {
 
             {/* Gemini config */}
             {(config.provider === 'gemini' || config.provider === 'hybrid') && (
-              <div className="bg-dark-50 rounded-2xl p-5 space-y-4">
+              <div className="bg-dark-50 rounded-bento p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-dark-900 uppercase tracking-wide flex items-center gap-2">
+                  <p className="text-xs font-bold text-text-primary uppercase tracking-wide flex items-center gap-2">
                     <div className="w-4 h-4 rounded bg-blue-500 text-white text-[8px] font-black flex items-center justify-center">G</div>
                     Google Gemini
                   </p>
@@ -97,34 +97,34 @@ export function Settings() {
                     href="https://aistudio.google.com/apikey"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs text-brand-600 hover:text-brand-700 font-semibold"
+                    className="flex items-center gap-1 text-xs text-primary hover:text-primary font-semibold"
                   >
                     Get API Key <ExternalLink size={11} />
                   </a>
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-dark-700 mb-2 block">Model Name</label>
+                  <label className="text-xs font-semibold text-text-secondary mb-2 block">Model Name</label>
                   <div className="relative">
                     <div
                       onClick={() => setShowModelDropdown(!showModelDropdown)}
-                      className="flex items-center justify-between w-full px-3 py-2.5 bg-white border border-dark-200 rounded-xl cursor-pointer hover:border-dark-300 transition-colors"
+                      className="flex items-center justify-between w-full px-3 py-2.5 bg-surface-high border border-outline rounded-bento cursor-pointer hover:border-dark-300 transition-colors"
                     >
-                      <span className={config.geminiModel ? 'text-sm text-dark-900' : 'text-sm text-dark-700/50'}>
+                      <span className={config.geminiModel ? 'text-sm text-text-primary' : 'text-sm text-text-secondary/50'}>
                         {config.geminiModel || 'Select a model...'}
                       </span>
-                      <ChevronDown size={14} className={`text-dark-700/50 transition-transform ${showModelDropdown ? 'rotate-180' : ''}`} />
+                      <ChevronDown size={14} className={`text-text-secondary/50 transition-transform ${showModelDropdown ? 'rotate-180' : ''}`} />
                     </div>
                     {showModelDropdown && (
                       <>
                         <div className="fixed inset-0 z-10" onClick={() => setShowModelDropdown(false)} />
-                        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-dark-200 rounded-xl shadow-lg z-20 max-h-64 overflow-y-auto">
+                        <div className="absolute top-full left-0 right-0 mt-1 bg-surface-high border border-outline rounded-bento shadow-lg z-20 max-h-64 overflow-y-auto">
                           {GEMINI_MODELS.map(model => (
                             <button
                               key={model}
                               onClick={() => selectModel(model)}
-                              className={`w-full text-left px-3 py-2 text-sm hover:bg-brand-50 transition-colors ${
-                                config.geminiModel === model ? 'bg-brand-50 text-brand-700 font-semibold' : 'text-dark-700'
+                              className={`w-full text-left px-3 py-2 text-sm hover:bg-surface-highest transition-colors ${
+                                config.geminiModel === model ? 'bg-surface-highest text-primary font-semibold' : 'text-text-secondary'
                               }`}
                             >
                               {model}
@@ -139,12 +139,12 @@ export function Settings() {
                       href="https://ai.google.dev/gemini-api/docs/models"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[10px] text-brand-600 hover:text-brand-700 font-medium"
+                      className="flex items-center gap-1 text-[10px] text-primary hover:text-primary font-medium"
                     >
                       <Info size={10} /> View all available models
                     </a>
-                    <span className="text-dark-300">|</span>
-                    <span className="text-[10px] text-dark-700/50">Click to select or type custom model below</span>
+                    <span className="text-text-muted">|</span>
+                    <span className="text-[10px] text-text-secondary/50">Click to select or type custom model below</span>
                   </div>
                   <div className="mt-2">
                     <input
@@ -155,7 +155,7 @@ export function Settings() {
                         setValidationResult(null);
                       }}
                       placeholder="Or type custom model name..."
-                      className="w-full px-3 py-2 text-sm bg-white border border-dark-200 rounded-xl focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+                      className="w-full px-3 py-2 text-sm bg-surface-high border border-outline rounded-bento focus:outline-none focus:border-primary focus:ring-2 focus:ring-brand-100"
                     />
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export function Settings() {
                   <button
                     type="button"
                     onClick={() => setShowGemini(!showGemini)}
-                    className="absolute right-3 top-8 text-dark-700/40 hover:text-dark-700"
+                    className="absolute right-3 top-8 text-text-secondary/40 hover:text-text-secondary"
                   >
                     {showGemini ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
@@ -182,9 +182,9 @@ export function Settings() {
 
             {/* HuggingFace config */}
             {(config.provider === 'huggingface' || config.provider === 'hybrid') && (
-              <div className="bg-dark-50 rounded-2xl p-5 space-y-4">
+              <div className="bg-dark-50 rounded-bento p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-dark-900 uppercase tracking-wide flex items-center gap-2">
+                  <p className="text-xs font-bold text-text-primary uppercase tracking-wide flex items-center gap-2">
                     <div className="w-4 h-4 rounded bg-amber-500 text-white text-[8px] font-black flex items-center justify-center">HF</div>
                     HuggingFace
                   </p>
@@ -192,7 +192,7 @@ export function Settings() {
                     href="https://huggingface.co/settings/tokens"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs text-brand-600 hover:text-brand-700 font-semibold"
+                    className="flex items-center gap-1 text-xs text-primary hover:text-primary font-semibold"
                   >
                     Get API Key <ExternalLink size={11} />
                   </a>
@@ -213,7 +213,7 @@ export function Settings() {
                     href="https://huggingface.co/models?pipeline_tag=text-generation&sort=downloads"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[10px] text-brand-600 hover:text-brand-700 font-medium mt-1"
+                    className="flex items-center gap-1 text-[10px] text-primary hover:text-primary font-medium mt-1"
                   >
                     <Info size={10} /> Browse text generation models
                   </a>
@@ -231,7 +231,7 @@ export function Settings() {
                   <button
                     type="button"
                     onClick={() => setShowHF(!showHF)}
-                    className="absolute right-3 top-8 text-dark-700/40 hover:text-dark-700"
+                    className="absolute right-3 top-8 text-text-secondary/40 hover:text-text-secondary"
                   >
                     {showHF ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
@@ -256,7 +256,7 @@ export function Settings() {
                 )}
               </div>
               {validationResult && !validationResult.valid && validationResult.error && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-700">
+                <div className="bg-red-50 border border-red-200 rounded-bento p-3 text-xs text-red-700">
                   <p className="font-semibold mb-1">Error:</p>
                   <p className="text-red-600">{validationResult.error}</p>
                 </div>
@@ -265,7 +265,7 @@ export function Settings() {
           </div>
 
           {/* Security notice */}
-          <div className="mx-6 mb-6 bg-amber-50 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
+          <div className="mx-6 mb-6 bg-amber-50 border border-amber-100 rounded-bento p-4 flex items-start gap-3">
             <Shield size={15} className="text-amber-500 flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-xs font-bold text-amber-800">Privacy & Security</p>
@@ -277,17 +277,17 @@ export function Settings() {
         </div>
 
         {/* Profile Management */}
-        <div className="bg-white rounded-3xl border border-dark-200/50 shadow-card p-7">
-          <h2 className="text-sm font-bold text-dark-900 mb-5 flex items-center gap-2">
-            <div className="w-7 h-7 rounded-xl bg-dark-900 flex items-center justify-center">
+        <div className="bg-surface-high rounded-bento border border-outline shadow-bento p-7">
+          <h2 className="text-sm font-bold text-text-primary mb-5 flex items-center gap-2">
+            <div className="w-7 h-7 rounded-bento bg-surface-lowest flex items-center justify-center">
               <Download size={13} className="text-white" />
             </div>
             Profile Management
           </h2>
-          <div className="flex items-start justify-between p-4 bg-dark-50 rounded-2xl">
+          <div className="flex items-start justify-between p-4 bg-dark-50 rounded-bento">
             <div>
-              <p className="text-sm font-semibold text-dark-900">Export Profile Package</p>
-              <p className="text-xs text-dark-700/50 mt-0.5">Complete backup of your profile and resume data as JSON.</p>
+              <p className="text-sm font-semibold text-text-primary">Export Profile Package</p>
+              <p className="text-xs text-text-secondary/50 mt-0.5">Complete backup of your profile and resume data as JSON.</p>
             </div>
             <Button variant="secondary" size="sm" onClick={handleExport}>
               <Download size={12} /> Export
@@ -300,16 +300,16 @@ export function Settings() {
               ['Experience', `${profile.experience.length} entries`],
               ['Projects', `${profile.projects.length} projects`],
             ].map(([k, v]) => (
-              <div key={k} className="bg-dark-50 rounded-xl px-3 py-2">
-                <p className="text-dark-700/40 font-medium">{k}</p>
-                <p className="text-dark-900 font-bold mt-0.5">{v}</p>
+              <div key={k} className="bg-dark-50 rounded-bento px-3 py-2">
+                <p className="text-text-secondary/40 font-medium">{k}</p>
+                <p className="text-text-primary font-bold mt-0.5">{v}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* About */}
-        <div className="bg-dark-900 rounded-3xl p-7">
+        <div className="bg-surface-lowest rounded-bento p-7">
           <p className="text-white font-bold mb-1">Looma AI — Resume Intelligence Platform</p>
           <p className="text-white/40 text-xs leading-relaxed">
             Supports Google Gemini & HuggingFace · Harvard-style ATS-safe resumes · 7-agent AI analysis pipeline · Session-safe API key management

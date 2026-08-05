@@ -1,19 +1,25 @@
 import { Save, Download, RefreshCw, Sparkles } from 'lucide-react';
-import { useApp, AppView } from '../context/AppContext';
+import { useApp } from '../context/AppContext';
+import { useLocation } from 'react-router-dom';
+
+type AppView = 'onboarding' | 'profile' | 'workspace' | 'preview' | 'scores' | 'settings' | 'resumes';
 import { useProfile } from '../context/ProfileContext';
 import { exportProfilePackage } from '../lib/profilePackage';
 
 const VIEW_META: Record<AppView, { title: string; badge?: string }> = {
-  onboarding: { title: 'Welcome to Looma AI' },
-  profile:    { title: 'Profile Editor',        badge: 'Your Data' },
+  onboarding: { title: 'Welcome to Folio AI' },
+  resumes:    { title: 'Resumes Dashboard',     badge: 'Manage' },
+  profile:    { title: 'Profile Editor',        badge: 'Data Core' },
   workspace:  { title: 'AI Workspace',          badge: 'Intelligence' },
-  preview:    { title: 'Resume Preview',        badge: 'Harvard Format' },
+  preview:    { title: 'Resume Preview',        badge: 'Format Output' },
   scores:     { title: 'Resume Intelligence',   badge: 'Analysis' },
-  settings:   { title: 'Settings',              badge: 'Config' },
+  settings:   { title: 'Settings',              badge: 'System Config' },
 };
 
 export function Header() {
-  const { view, showToast } = useApp();
+  const location = useLocation();
+  const view = (location.pathname.split('/').pop() || 'onboarding') as AppView;
+  const { showToast } = useApp();
   const { profile, resumes, saveProfile, isDirty, isLoading } = useProfile();
   const meta = VIEW_META[view];
 
@@ -28,11 +34,11 @@ export function Header() {
   };
 
   return (
-    <header className="h-14 bg-white/80 backdrop-blur-md border-b border-dark-200/40 flex items-center px-6 gap-4 flex-shrink-0 sticky top-0 z-10">
+    <header className="h-16 bg-surface border-b border-outline flex items-center px-6 gap-4 flex-shrink-0 sticky top-0 z-10">
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <h1 className="text-dark-900 font-bold text-sm tracking-tight">{meta.title}</h1>
+        <h1 className="text-text-primary font-display font-bold text-sm tracking-widest uppercase">{meta.title}</h1>
         {meta.badge && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-brand-50 text-brand-700 border border-brand-100 text-[10px] font-semibold uppercase tracking-wider rounded-full">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-primary/10 text-primary border border-primary/30 text-[9px] font-bold uppercase tracking-[0.2em] rounded-sm">
             <Sparkles size={9} />
             {meta.badge}
           </span>
@@ -40,10 +46,10 @@ export function Header() {
       </div>
 
       {view !== 'onboarding' && profile.personal.name && (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             onClick={handleExport}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-dark-700 hover:text-dark-900 hover:bg-dark-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-text-secondary hover:text-text-primary hover:bg-surface-highest rounded-bento transition-colors border border-transparent hover:border-outline"
           >
             <Download size={13} />
             Export
@@ -51,10 +57,10 @@ export function Header() {
           <button
             onClick={handleSave}
             disabled={!isDirty || isLoading}
-            className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+            className={`flex items-center gap-1.5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest rounded-bento transition-all ${
               isDirty
-                ? 'bg-brand-600 text-white hover:bg-brand-700 shadow-blue'
-                : 'bg-dark-100 text-dark-200/50 cursor-not-allowed'
+                ? 'bg-primary text-surface-lowest hover:bg-primary-hover shadow-glow-subtle'
+                : 'bg-surface-high text-text-muted/40 cursor-not-allowed border border-outline/30'
             }`}
           >
             {isLoading ? <RefreshCw size={12} className="animate-spin" /> : <Save size={12} />}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,31 +11,64 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
-  body { background: #f0f4ff; }
+  body { 
+    background: #09090b; 
+    color: #ffffff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary-hover text-surface-lowest font-bold text-sm rounded-bento shadow-glow-subtle hover:shadow-glow-primary transition-all duration-200 active:scale-95 tracking-wide;
   }
+  
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-surface-high border border-outline hover:border-primary text-text-primary font-medium text-sm rounded-bento transition-all duration-200 active:scale-95;
+  }
+
   .btn-blue {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl shadow-blue hover:shadow-blue-lg transition-all duration-200 active:scale-95;
+    /* Kept for backward compatibility but styled as secondary to fit theme */
+    @apply btn-secondary;
   }
+  
   .card {
-    @apply bg-white rounded-2xl border border-dark-200/60 shadow-card;
+    @apply bg-surface-high rounded-bento border border-outline shadow-bento overflow-hidden;
   }
+  
   .card-blue {
-    @apply bg-brand-600 rounded-2xl text-white;
+    @apply bg-primary rounded-bento text-surface-lowest font-bold;
   }
+  
   .stat-badge {
-    @apply bg-brand-600 text-white rounded-2xl p-5 font-bold;
+    @apply bg-surface-highest border border-primary/30 text-primary rounded-bento p-5 font-bold;
   }
+  
   .section-title {
-    @apply text-3xl font-extrabold text-dark-900 tracking-tight;
+    @apply text-3xl font-bold text-text-primary tracking-tight font-display uppercase;
   }
+  
   .nav-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150;
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-bento text-sm font-medium transition-all duration-150 text-text-secondary hover:bg-surface-highest hover:text-text-primary;
+  }
+  
+  .nav-item-active {
+    @apply bg-surface-highest text-primary border-l-2 border-primary;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-lowest border border-outline rounded-bento px-4 py-2 text-text-primary focus:outline-none focus:border-primary focus:shadow-glow-subtle transition-all;
   }
 }
 
@@ -43,20 +76,24 @@
   .animate-slide-up {
     animation: slideUp 0.3s ease-out;
   }
+  
   .text-gradient {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #f97316 100%);
+    /* A hot pink to white/light pink gradient for the new theme */
+    background: linear-gradient(135deg, #FF3366 0%, #ff85a1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+  
   .bg-grid {
-    background-image: radial-gradient(circle, rgba(37,99,235,0.06) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(63, 63, 70, 0.4) 1px, transparent 1px);
     background-size: 24px 24px;
   }
+  
   .glass {
     backdrop-filter: blur(12px);
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255,255,255,0.6);
+    background: rgba(24, 24, 27, 0.6);
+    border: 1px solid rgba(63, 63, 70, 0.8);
   }
 }
 
@@ -65,9 +102,10 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Print styles */
+/* Print styles (keep mostly intact for resume printing, ensuring light background) */
 @media print {
   @page { margin: 0; size: letter; }
+  body { background: white !important; color: black !important; }
   .harvard-resume {
     width: 100% !important; 
     margin: 0 !important;

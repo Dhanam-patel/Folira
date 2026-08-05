@@ -23,24 +23,24 @@ export function ProfileEditor() {
   const [tab, setTab] = useState<ProfileTab>('personal');
 
   return (
-    <div className="flex-1 flex overflow-hidden bg-[#f0f4ff]">
+    <div className="flex-1 flex overflow-hidden bg-surface">
       {/* Left tab rail */}
-      <div className="w-48 bg-white border-r border-dark-200/50 flex-shrink-0 py-5 flex flex-col">
+      <div className="w-48 bg-surface-high border-r border-outline flex-shrink-0 py-5 flex flex-col">
         <div className="px-4 mb-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-dark-700/40">Sections</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-text-secondary/40">Sections</p>
         </div>
         <nav className="space-y-0.5 px-2 flex-1">
           {TABS.map(t => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-sm transition-all ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-bento text-left text-sm transition-all ${
                 tab === t.id
-                  ? 'bg-brand-600 text-white font-semibold shadow-blue'
-                  : 'text-dark-700/60 hover:bg-dark-100 hover:text-dark-900'
+                  ? 'bg-primary text-white font-semibold shadow-glow-subtle'
+                  : 'text-text-secondary/60 hover:bg-surface-highest hover:text-text-primary'
               }`}
             >
-              <span className={tab === t.id ? 'text-blue-200' : 'text-dark-700/40'}>{t.icon}</span>
+              <span className={tab === t.id ? 'text-blue-200' : 'text-text-secondary/40'}>{t.icon}</span>
               <span className="flex-1">{t.label}</span>
               {tab === t.id && <ChevronRight size={12} className="text-blue-200 flex-shrink-0" />}
             </button>

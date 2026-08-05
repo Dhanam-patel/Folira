@@ -6,9 +6,9 @@ export function Toast() {
   if (!toast) return null;
 
   const styles = {
-    success: 'bg-dark-900 border-emerald-500/30 text-white',
-    error:   'bg-dark-900 border-red-500/30 text-white',
-    info:    'bg-dark-900 border-brand-500/30 text-white',
+    success: 'bg-surface-lowest border-emerald-500/30 text-white',
+    error:   'bg-surface-lowest border-red-500/30 text-white',
+    info:    'bg-surface-lowest border-brand-500/30 text-white',
   };
   const iconStyles = {
     success: 'text-emerald-400',
@@ -23,7 +23,7 @@ export function Toast() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 animate-slide-up">
-      <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-xl ${styles[toast.type]}`}>
+      <div className={`flex items-center gap-3 px-4 py-3 rounded-bento border text-sm font-medium shadow-xl ${styles[toast.type]}`}>
         <span className={iconStyles[toast.type]}>{icons[toast.type]}</span>
         <span className="text-white/90">{toast.text}</span>
         <button onClick={clearToast} className="ml-1 text-white/40 hover:text-white/80 transition-colors">
