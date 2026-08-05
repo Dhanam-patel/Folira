@@ -13,21 +13,24 @@ export const DEFAULT_AI_CONFIG: AIConfig = {
   provider: 'gemini',
   geminiKey: '',
   huggingfaceKey: '',
-  geminiModel: 'gemini-1.5-flash',
-  huggingfaceModel: 'mistralai/Mistral-7B-Instruct-v0.2',
+  geminiModel: 'gemini-3.6-flash',
+  huggingfaceModel: 'zai-org/GLM-5.2',
   validated: false,
 };
 
 export const GEMINI_MODELS = [
-  { id: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash (Fast)' },
-  { id: 'gemini-1.5-pro', label: 'Gemini 1.5 Pro (Powerful)' },
-  { id: 'gemini-2.0-flash-exp', label: 'Gemini 2.0 Flash (Latest)' },
+  { id: 'gemini-flash-latest', label: 'Gemini Flash (Latest at the time)' },
+  { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash' },
+  { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
+  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro' },
 ];
 
 export const HF_MODELS = [
-  { id: 'mistralai/Mistral-7B-Instruct-v0.2', label: 'Mistral 7B Instruct' },
-  { id: 'meta-llama/Llama-2-70b-chat-hf', label: 'LLaMA 2 70B Chat' },
-  { id: 'HuggingFaceH4/zephyr-7b-beta', label: 'Zephyr 7B Beta' },
+  { id: 'deepseek-ai/DeepSeek-V4-Flash-0731', label: 'DeepSeek-V4-Flash-0731' },
+  { id: 'zai-org/GLM-5.2', label: 'GLM-5.2' },
+  { id: 'meta-llama/Llama-3.1-8B-Instruct', label: 'Llama-3.1-8B-Instruct' },
+  { id: 'openai/gpt-oss-120b', label: 'gpt-oss-120b' },
 ];
 
 export interface AgentResult<T> {
