@@ -1,35 +1,59 @@
-import { useState } from 'react';
-import { Key, CheckCircle, AlertCircle, Eye, EyeOff, Download, Shield, Cpu, ExternalLink, Info, ChevronDown } from 'lucide-react';
-import { useAI } from '../context/AIContext';
-import { useProfile } from '../context/ProfileContext';
-import { useApp } from '../context/AppContext';
-import { Input, Button } from '../components/ui';
-import { exportProfilePackage } from '../lib/profilePackage';
-import { AIProvider } from '../types/ai';
-import { GEMINI_MODELS } from '../lib/gemini';
+import {
+  AlertCircle,
+  CheckCircle,
+  ChevronDown,
+  Cpu,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Info,
+  Key,
+  Shield,
+} from "lucide-react";
+import { useState } from "react";
+import { Button, Input } from "../components/ui";
+import { useAI } from "../context/AIContext";
+import { useApp } from "../context/AppContext";
+import { useProfile } from "../context/ProfileContext";
+import { exportProfilePackage } from "../lib/profilePackage";
+import { AIProvider, GEMINI_MODELS, HF_MODELS } from "../types/ai";
 
 export function Settings() {
-  const { config, setProvider, setGeminiKey, setHuggingFaceKey, setGeminiModel, setHFModel, validateKeys, isValidating } = useAI();
+  const {
+    config,
+    setProvider,
+    setGeminiKey,
+    setHuggingFaceKey,
+    setGeminiModel,
+    setHFModel,
+    validateKeys,
+    isValidating,
+  } = useAI();
   const { profile, resumes } = useProfile();
   const { showToast } = useApp();
   const [showGemini, setShowGemini] = useState(false);
   const [showHF, setShowHF] = useState(false);
-  const [validationResult, setValidationResult] = useState<{ valid: boolean; error?: string } | null>(null);
+  const [validationResult, setValidationResult] = useState<{
+    valid: boolean;
+    error?: string;
+  } | null>(null);
   const [showModelDropdown, setShowModelDropdown] = useState(false);
+  const [showHFModelDropdown, setShowHFModelDropdown] = useState(false);
 
   const handleValidate = async () => {
     const result = await validateKeys();
     setValidationResult(result);
     if (result.valid) {
-      showToast('API key validated successfully!', 'success');
+      showToast("API key validated successfully!", "success");
     } else {
-      showToast(result.error || 'Key validation failed', 'error');
+      showToast(result.error || "Key validation failed", "error");
     }
   };
 
   const handleExport = () => {
     exportProfilePackage(profile, resumes);
-    showToast('Profile package exported', 'success');
+    showToast("Profile package exported", "success");
   };
 
   const selectModel = (model: string) => {
@@ -38,16 +62,49 @@ export function Settings() {
     setValidationResult(null); // Reset validation when model changes
   };
 
-  const PROVIDERS: { value: AIProvider; label: string; desc: string; icon: React.ReactNode }[] = [
-    { value: 'gemini',      label: 'Google Gemini',    desc: 'Fast, powerful, free tier',  icon: <div className="w-5 h-5 rounded-md bg-blue-500 text-white text-[9px] font-black flex items-center justify-center">G</div> },
-    { value: 'huggingface', label: 'HuggingFace',      desc: 'Open source models',         icon: <div className="w-5 h-5 rounded-md bg-amber-500 text-white text-[9px] font-black flex items-center justify-center">HF</div> },
-    { value: 'hybrid',      label: 'Hybrid',           desc: 'Gemini + HF fallback',       icon: <Cpu size={12} className="text-purple-500" /> },
+  const selectHFModel = (model: string) => {
+    setHFModel(model);
+    setShowHFModelDropdown(false);
+    setValidationResult(null); // Reset validation when model changes
+  };
+
+  const PROVIDERS: {
+    value: AIProvider;
+    label: string;
+    desc: string;
+    icon: React.ReactNode;
+  }[] = [
+    {
+      value: "gemini",
+      label: "Google Gemini",
+      desc: "Fast, powerful, free tier",
+      icon: (
+        <div className="w-5 h-5 rounded-md bg-blue-500 text-white text-[9px] font-black flex items-center justify-center">
+          G
+        </div>
+      ),
+    },
+    {
+      value: "huggingface",
+      label: "HuggingFace",
+      desc: "Open source models",
+      icon: (
+        <div className="w-5 h-5 rounded-md bg-amber-500 text-white text-[9px] font-black flex items-center justify-center">
+          HF
+        </div>
+      ),
+    },
+    {
+      value: "hybrid",
+      label: "Hybrid",
+      desc: "Gemini + HF fallback",
+      icon: <Cpu size={12} className="text-purple-500" />,
+    },
   ];
 
   return (
     <div className="flex-1 overflow-y-auto bg-surface">
       <div className="max-w-2xl mx-auto p-8 space-y-8">
-
         {/* AI Config */}
         <div className="bg-surface-high rounded-bento border border-outline shadow-bento overflow-hidden">
           <div className="px-7 py-5 border-b border-outline bg-surface-lowest">
@@ -56,8 +113,12 @@ export function Settings() {
                 <Key size={16} className="text-white" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-white">AI Provider Configuration</h2>
-                <p className="text-xs text-white/40 mt-0.5">Session-only · never stored · lost on tab close</p>
+                <h2 className="text-sm font-bold text-white">
+                  AI Provider Configuration
+                </h2>
+                <p className="text-xs text-white/40 mt-0.5">
+                  Session-only · never stored · lost on tab close
+                </p>
               </div>
             </div>
           </div>
@@ -65,32 +126,42 @@ export function Settings() {
           <div className="p-6 space-y-6">
             {/* Provider selector */}
             <div className="grid grid-cols-3 gap-3">
-              {PROVIDERS.map(p => (
+              {PROVIDERS.map((p) => (
                 <button
                   key={p.value}
                   onClick={() => setProvider(p.value)}
                   className={`p-4 rounded-bento border text-left transition-all ${
                     config.provider === p.value
-                      ? 'border-primary bg-surface-highest shadow-glow-subtle'
-                      : 'border-outline hover:border-outline bg-surface-high hover:bg-dark-50'
+                      ? "border-primary bg-surface-highest shadow-glow-subtle"
+                      : "border-outline hover:border-outline bg-surface-high hover:bg-dark-50"
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-2">{p.icon}</div>
-                  <p className={`text-xs font-bold ${config.provider === p.value ? 'text-primary' : 'text-text-primary'}`}>{p.label}</p>
-                  <p className="text-[10px] text-text-secondary/50 mt-0.5">{p.desc}</p>
+                  <p
+                    className={`text-xs font-bold ${config.provider === p.value ? "text-primary" : "text-text-primary"}`}
+                  >
+                    {p.label}
+                  </p>
+                  <p className="text-[10px] text-text-secondary/50 mt-0.5">
+                    {p.desc}
+                  </p>
                   {config.provider === p.value && (
-                    <span className="inline-block mt-2 px-2 py-0.5 bg-primary text-white text-[10px] rounded-md font-bold">Active</span>
+                    <span className="inline-block mt-2 px-2 py-0.5 bg-primary text-white text-[10px] rounded-md font-bold">
+                      Active
+                    </span>
                   )}
                 </button>
               ))}
             </div>
 
             {/* Gemini config */}
-            {(config.provider === 'gemini' || config.provider === 'hybrid') && (
+            {(config.provider === "gemini" || config.provider === "hybrid") && (
               <div className="bg-dark-50 rounded-bento p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-bold text-text-primary uppercase tracking-wide flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-blue-500 text-white text-[8px] font-black flex items-center justify-center">G</div>
+                    <div className="w-4 h-4 rounded bg-blue-500 text-white text-[8px] font-black flex items-center justify-center">
+                      G
+                    </div>
                     Google Gemini
                   </p>
                   <a
@@ -104,30 +175,46 @@ export function Settings() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-text-secondary mb-2 block">Model Name</label>
+                  <label className="text-xs font-semibold text-text-secondary mb-2 block">
+                    Model Name
+                  </label>
                   <div className="relative">
                     <div
                       onClick={() => setShowModelDropdown(!showModelDropdown)}
                       className="flex items-center justify-between w-full px-3 py-2.5 bg-surface-high border border-outline rounded-bento cursor-pointer hover:border-dark-300 transition-colors"
                     >
-                      <span className={config.geminiModel ? 'text-sm text-text-primary' : 'text-sm text-text-secondary/50'}>
-                        {config.geminiModel || 'Select a model...'}
+                      <span
+                        className={
+                          config.geminiModel
+                            ? "text-sm text-text-primary"
+                            : "text-sm text-text-secondary/50"
+                        }
+                      >
+                        {config.geminiModel || "Select a model..."}
                       </span>
-                      <ChevronDown size={14} className={`text-text-secondary/50 transition-transform ${showModelDropdown ? 'rotate-180' : ''}`} />
+                      <ChevronDown
+                        size={14}
+                        className={`text-text-secondary/50 transition-transform ${showModelDropdown ? "rotate-180" : ""}`}
+                      />
                     </div>
                     {showModelDropdown && (
                       <>
-                        <div className="fixed inset-0 z-10" onClick={() => setShowModelDropdown(false)} />
+                        <div
+                          className="fixed inset-0 z-10"
+                          onClick={() => setShowModelDropdown(false)}
+                        />
                         <div className="absolute top-full left-0 right-0 mt-1 bg-surface-high border border-outline rounded-bento shadow-lg z-20 max-h-64 overflow-y-auto">
-                          {GEMINI_MODELS.map(model => (
+                          {GEMINI_MODELS.map((model) => (
                             <button
-                              key={model}
-                              onClick={() => selectModel(model)}
+                              key={model.id}
+                              onClick={() => selectModel(model.id)}
                               className={`w-full text-left px-3 py-2 text-sm hover:bg-surface-highest transition-colors ${
-                                config.geminiModel === model ? 'bg-surface-highest text-primary font-semibold' : 'text-text-secondary'
+                                config.geminiModel === model.id
+                                  ? "bg-surface-highest text-primary font-semibold"
+                                  : "text-text-secondary"
                               }`}
                             >
-                              {model}
+                              {model.label}
                             </button>
                           ))}
                         </div>
@@ -144,13 +231,15 @@ export function Settings() {
                       <Info size={10} /> View all available models
                     </a>
                     <span className="text-text-muted">|</span>
-                    <span className="text-[10px] text-text-secondary/50">Click to select or type custom model below</span>
+                    <span className="text-[10px] text-text-secondary/50">
+                      Click to select or type custom model below
+                    </span>
                   </div>
                   <div className="mt-2">
                     <input
                       type="text"
                       value={config.geminiModel}
-                      onChange={e => {
+                      onChange={(e) => {
                         setGeminiModel(e.target.value);
                         setValidationResult(null);
                       }}
@@ -163,9 +252,9 @@ export function Settings() {
                 <div className="relative">
                   <Input
                     label="API Key"
-                    type={showGemini ? 'text' : 'password'}
+                    type={showGemini ? "text" : "password"}
                     value={config.geminiKey}
-                    onChange={e => setGeminiKey(e.target.value)}
+                    onChange={(e) => setGeminiKey(e.target.value)}
                     placeholder="AIza..."
                     hint="Free tier available with generous limits"
                   />
@@ -181,11 +270,14 @@ export function Settings() {
             )}
 
             {/* HuggingFace config */}
-            {(config.provider === 'huggingface' || config.provider === 'hybrid') && (
+            {(config.provider === "huggingface" ||
+              config.provider === "hybrid") && (
               <div className="bg-dark-50 rounded-bento p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-bold text-text-primary uppercase tracking-wide flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-amber-500 text-white text-[8px] font-black flex items-center justify-center">HF</div>
+                    <div className="w-4 h-4 rounded bg-amber-500 text-white text-[8px] font-black flex items-center justify-center">
+                      HF
+                    </div>
                     HuggingFace
                   </p>
                   <a
@@ -199,32 +291,86 @@ export function Settings() {
                 </div>
 
                 <div>
-                  <Input
-                    label="Model Name"
-                    value={config.huggingfaceModel}
-                    onChange={e => {
-                      setHFModel(e.target.value);
-                      setValidationResult(null);
-                    }}
-                    placeholder="mistralai/Mistral-7B-Instruct-v0.2"
-                    hint="Example: mistralai/Mistral-7B-Instruct-v0.2"
-                  />
-                  <a
-                    href="https://huggingface.co/models?pipeline_tag=text-generation&sort=downloads"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[10px] text-primary hover:text-primary font-medium mt-1"
-                  >
-                    <Info size={10} /> Browse text generation models
-                  </a>
+                  <label className="text-xs font-semibold text-text-secondary mb-2 block">
+                    Model Name
+                  </label>
+                  <div className="relative">
+                    <div
+                      onClick={() => setShowHFModelDropdown(!showHFModelDropdown)}
+                      className="flex items-center justify-between w-full px-3 py-2.5 bg-surface-high border border-outline rounded-bento cursor-pointer hover:border-dark-300 transition-colors"
+                    >
+                      <span
+                        className={
+                          config.huggingfaceModel
+                            ? "text-sm text-text-primary"
+                            : "text-sm text-text-secondary/50"
+                        }
+                      >
+                        {config.huggingfaceModel || "Select a model..."}
+                      </span>
+                      <ChevronDown
+                        size={14}
+                        className={`text-text-secondary/50 transition-transform ${showHFModelDropdown ? "rotate-180" : ""}`}
+                      />
+                    </div>
+                    {showHFModelDropdown && (
+                      <>
+                        <div
+                          className="fixed inset-0 z-10"
+                          onClick={() => setShowHFModelDropdown(false)}
+                        />
+                        <div className="absolute top-full left-0 right-0 mt-1 bg-surface-high border border-outline rounded-bento shadow-lg z-20 max-h-64 overflow-y-auto">
+                          {HF_MODELS.map((model) => (
+                            <button
+                              key={model.id}
+                              onClick={() => selectHFModel(model.id)}
+                              className={`w-full text-left px-3 py-2 text-sm hover:bg-surface-highest transition-colors ${
+                                config.huggingfaceModel === model.id
+                                  ? "bg-surface-highest text-primary font-semibold"
+                                  : "text-text-secondary"
+                              }`}
+                            >
+                              {model.label}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 mt-2">
+                    <a
+                      href="https://huggingface.co/models?pipeline_tag=text-generation&sort=downloads"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-[10px] text-primary hover:text-primary font-medium"
+                    >
+                      <Info size={10} /> Browse text generation models
+                    </a>
+                    <span className="text-text-muted">|</span>
+                    <span className="text-[10px] text-text-secondary/50">
+                      Click to select or type custom model below
+                    </span>
+                  </div>
+                  <div className="mt-2">
+                    <input
+                      type="text"
+                      value={config.huggingfaceModel}
+                      onChange={(e) => {
+                        setHFModel(e.target.value);
+                        setValidationResult(null);
+                      }}
+                      placeholder="Or type custom model name..."
+                      className="w-full px-3 py-2 text-sm bg-surface-high border border-outline rounded-bento focus:outline-none focus:border-primary focus:ring-2 focus:ring-brand-100"
+                    />
+                  </div>
                 </div>
 
                 <div className="relative">
                   <Input
                     label="API Key"
-                    type={showHF ? 'text' : 'password'}
+                    type={showHF ? "text" : "password"}
                     value={config.huggingfaceKey}
-                    onChange={e => setHuggingFaceKey(e.target.value)}
+                    onChange={(e) => setHuggingFaceKey(e.target.value)}
                     placeholder="hf_..."
                     hint="Create a token with 'read' permissions"
                   />
@@ -241,8 +387,13 @@ export function Settings() {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <Button onClick={handleValidate} loading={isValidating} variant="secondary" size="sm">
-                  {isValidating ? 'Validating…' : 'Validate Key'}
+                <Button
+                  onClick={handleValidate}
+                  loading={isValidating}
+                  variant="secondary"
+                  size="sm"
+                >
+                  {isValidating ? "Validating…" : "Validate Key"}
                 </Button>
                 {validationResult?.valid && (
                   <span className="flex items-center gap-1.5 text-sm text-emerald-600 font-semibold">
@@ -255,12 +406,14 @@ export function Settings() {
                   </span>
                 )}
               </div>
-              {validationResult && !validationResult.valid && validationResult.error && (
-                <div className="bg-red-50 border border-red-200 rounded-bento p-3 text-xs text-red-700">
-                  <p className="font-semibold mb-1">Error:</p>
-                  <p className="text-red-600">{validationResult.error}</p>
-                </div>
-              )}
+              {validationResult &&
+                !validationResult.valid &&
+                validationResult.error && (
+                  <div className="bg-red-50 border border-red-200 rounded-bento p-3 text-xs text-red-700">
+                    <p className="font-semibold mb-1">Error:</p>
+                    <p className="text-red-600">{validationResult.error}</p>
+                  </div>
+                )}
             </div>
           </div>
 
@@ -268,9 +421,12 @@ export function Settings() {
           <div className="mx-6 mb-6 bg-amber-50 border border-amber-100 rounded-bento p-4 flex items-start gap-3">
             <Shield size={15} className="text-amber-500 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-bold text-amber-800">Privacy & Security</p>
+              <p className="text-xs font-bold text-amber-800">
+                Privacy & Security
+              </p>
               <p className="text-xs text-amber-700 mt-0.5 leading-relaxed">
-                Keys are stored in memory only — never saved to any database or server. They are lost when you close this tab.
+                Keys are stored in memory only — never saved to any database or
+                server. They are lost when you close this tab.
               </p>
             </div>
           </div>
@@ -286,8 +442,12 @@ export function Settings() {
           </h2>
           <div className="flex items-start justify-between p-4 bg-dark-50 rounded-bento">
             <div>
-              <p className="text-sm font-semibold text-text-primary">Export Profile Package</p>
-              <p className="text-xs text-text-secondary/50 mt-0.5">Complete backup of your profile and resume data as JSON.</p>
+              <p className="text-sm font-semibold text-text-primary">
+                Export Profile Package
+              </p>
+              <p className="text-xs text-text-secondary/50 mt-0.5">
+                Complete backup of your profile and resume data as JSON.
+              </p>
             </div>
             <Button variant="secondary" size="sm" onClick={handleExport}>
               <Download size={12} /> Export
@@ -295,10 +455,10 @@ export function Settings() {
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
             {[
-              ['Name', profile.personal.name || '—'],
-              ['Version', `v${profile.version}`],
-              ['Experience', `${profile.experience.length} entries`],
-              ['Projects', `${profile.projects.length} projects`],
+              ["Name", profile.personal.name || "—"],
+              ["Version", `v${profile.version}`],
+              ["Experience", `${profile.experience.length} entries`],
+              ["Projects", `${profile.projects.length} projects`],
             ].map(([k, v]) => (
               <div key={k} className="bg-dark-50 rounded-bento px-3 py-2">
                 <p className="text-text-secondary/40 font-medium">{k}</p>
@@ -310,9 +470,13 @@ export function Settings() {
 
         {/* About */}
         <div className="bg-surface-lowest rounded-bento p-7">
-          <p className="text-white font-bold mb-1">Looma AI — Resume Intelligence Platform</p>
+          <p className="text-white font-bold mb-1">
+            Looma AI — Resume Intelligence Platform
+          </p>
           <p className="text-white/40 text-xs leading-relaxed">
-            Supports Google Gemini & HuggingFace · Harvard-style ATS-safe resumes · 7-agent AI analysis pipeline · Session-safe API key management
+            Supports Google Gemini & HuggingFace · Harvard-style ATS-safe
+            resumes · 7-agent AI analysis pipeline · Session-safe API key
+            management
           </p>
         </div>
       </div>
