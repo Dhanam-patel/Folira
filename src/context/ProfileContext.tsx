@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { Profile, EMPTY_PROFILE } from '../types/profile';
 import { ResumeVersion, DEFAULT_SECTION_ORDER, SectionKey } from '../types/resume';
-import { supabase } from '../lib/supabase';
 import { nanoid } from '../lib/nanoid';
 
 interface ProfileContextValue {
@@ -101,40 +100,17 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const saveProfile = useCallback(async (): Promise<string | null> => {
     setIsLoading(true);
     try {
-      const now = new Date().toISOString();
-      const data = {
-        version: profile.version,
-        updated_at: now,
-        personal: profile.personal,
-        education: profile.education,
-        experience: profile.experience,
-        projects: profile.projects,
-        skills: profile.skills,
-        certifications: profile.certifications,
-        publications: profile.publications,
-        research: profile.research,
-        patents: profile.patents,
-        volunteering: profile.volunteering,
-        leadership: profile.leadership,
-        achievements: profile.achievements,
-        hackathons: profile.hackathons,
-        awards: profile.awards,
-        extracurricular: profile.extracurricular,
-        opensource: profile.opensource,
-        memberships: profile.memberships,
-        custom_sections: profile.customSections,
-      };
-
+      // simulate save
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
       let id = profile.id;
-      if (id) {
-        await supabase.from('profiles').update(data).eq('id', id);
-      } else {
-        const { data: inserted } = await supabase.from('profiles').insert(data).select('id').single();
-        id = inserted?.id ?? null;
-        if (id) setProfileState(prev => ({ ...prev, id }));
+      if (!id) {
+        id = nanoid();
+        setProfileState(prev => ({ ...prev, id }));
       }
+      
       setIsDirty(false);
-      return id ?? null;
+      return id;
     } finally {
       setIsLoading(false);
     }
@@ -142,24 +118,12 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
 
   const saveResume = useCallback(async () => {
     if (!profile.id) return;
-    const data = {
-      profile_id: profile.id,
-      name: currentResume.name,
-      job_description: currentResume.jobDescription,
-      section_order: currentResume.sectionOrder,
-      hidden_sections: currentResume.hiddenSections,
-      ai_analysis: currentResume.aiAnalysis,
-      scores: currentResume.scores,
-      tailored_content: currentResume.tailoredContent,
-      updated_at: new Date().toISOString(),
-    };
-    if (currentResume.id) {
-      await supabase.from('resume_versions').update(data).eq('id', currentResume.id);
-    } else {
-      const { data: inserted } = await supabase.from('resume_versions').insert(data).select('id').single();
-      if (inserted?.id) {
-        setCurrentResumeState(prev => ({ ...prev, id: inserted.id }));
-      }
+    
+    // simulate save
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    if (!currentResume.id) {
+      setCurrentResumeState(prev => ({ ...prev, id: nanoid() }));
     }
   }, [profile.id, currentResume]);
 

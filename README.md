@@ -47,7 +47,7 @@ Whether you're targeting FAANG companies or building your first professional por
 - [Lucide React](https://lucide.dev/) - Beautiful, consistent iconography
 
 **Backend & Data**
-- [Supabase](https://supabase.com/) - Authentication, Database, and Edge Functions
+- Local state management and context
 
 **Core Utilities**
 - `html2canvas` & `jspdf` - Reliable PDF generation
@@ -73,10 +73,8 @@ Whether you're targeting FAANG companies or building your first professional por
    ```
 
 3. **Set up Environment Variables**
-   Create a `.env` file in the root directory and add your Supabase credentials and other required keys:
+   Create a `.env` file in the root directory and add your required keys:
    ```env
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
    # Add any required AI API keys (e.g., OpenAI)
    ```
 
@@ -105,9 +103,8 @@ Folio/
 │   │   ├── ResumesDashboard.tsx
 │   │   ├── ResumePreview.tsx
 │   │   └── Workspace.tsx
-│   ├── App.tsx             # Main routing and application layout
-│   └── main.tsx            # Application entry point
-├── supabase/               # Supabase migrations and configuration
+    ├── App.tsx             # Main routing and application layout
+    └── main.tsx            # Application entry point
 ├── tailwind.config.js      # Tailwind styling configuration
 └── vite.config.ts          # Vite build configuration
 ```
