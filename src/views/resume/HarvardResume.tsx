@@ -29,20 +29,27 @@ export function HarvardResume({ profile, sectionOrder, tailoredContent }: Props)
   const p = profile.personal;
   const summary = tailoredContent?.summary || p.summary;
 
-  const links = [
-    p.email,
-    p.phone,
-    p.linkedin ? 'LinkedIn' : null,
-    p.github ? 'GitHub' : null,
-    p.twitter ? 'Twitter' : null,
-    p.portfolio || null,
-  ].filter(Boolean).join(' | ');
+  const linkElements = [
+    p.email ? <a href={`mailto:${p.email}`} style={{ color: 'inherit', textDecoration: 'none' }} key="email">{p.email}</a> : null,
+    p.phone ? <span key="phone">{p.phone}</span> : null,
+    p.linkedin ? <a href={p.linkedin} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="linkedin">LinkedIn</a> : null,
+    p.github ? <a href={p.github} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="github">GitHub</a> : null,
+    p.twitter ? <a href={p.twitter} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="twitter">Twitter</a> : null,
+    p.portfolio ? <a href={p.portfolio} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="portfolio">Portfolio</a> : null,
+  ].filter(Boolean);
 
   return (
     <div className="harvard-resume bg-white shadow-lg" style={{ width: '816px', minHeight: '1056px', padding: '48px 56px', fontFamily: 'Times New Roman, Times, serif', fontSize: '11pt', lineHeight: '1.4', color: '#000' }}>
       <div className="text-center mb-3">
         <h1 style={{ fontSize: '22pt', fontWeight: 'bold', letterSpacing: '0.04em', marginBottom: '2px' }}>{p.name || 'Your Name'}</h1>
-        <p style={{ fontSize: '9.5pt', color: '#333' }}>{links}</p>
+        <p style={{ fontSize: '9.5pt', color: '#333' }}>
+          {linkElements.map((el, i) => (
+            <span key={i}>
+              {el}
+              {i < linkElements.length - 1 ? ' | ' : ''}
+            </span>
+          ))}
+        </p>
         {p.location && <p style={{ fontSize: '9.5pt', color: '#333' }}>{p.location}</p>}
       </div>
 
@@ -168,8 +175,10 @@ function ProjectsSection({ profile, tailoredContent }: { profile: Profile, tailo
                 {proj.name}
                 {(proj.demoUrl || proj.repoUrl) && (
                   <span style={{ fontWeight: 'normal', fontSize: '9.5pt', color: '#0066cc' }}>
-                    {proj.demoUrl ? ' Live' : ''}
-                    {proj.repoUrl ? (proj.demoUrl ? ' | Github' : ' Github') : ''}
+                    {' '}
+                    {proj.demoUrl && <a href={proj.demoUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>Live</a>}
+                    {proj.demoUrl && proj.repoUrl && ' | '}
+                    {proj.repoUrl && <a href={proj.repoUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>Github</a>}
                   </span>
                 )}
               </span>

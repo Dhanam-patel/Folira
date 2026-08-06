@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
-import { Download, ToggleLeft, ToggleRight, GripVertical, FileText, Copy, Save } from 'lucide-react';
+import { jsPDF } from 'jspdf';
+import { Download, ToggleLeft, ToggleRight, GripVertical, FileText, Copy, Save, Loader2 } from 'lucide-react';
 import { Input, Button } from '../components/ui';
 import { useProfile, useSectionConfig } from '../context/ProfileContext';
 import { SectionKey, SECTION_LABELS } from '../types/resume';
@@ -14,6 +15,7 @@ export function ResumePreview() {
 
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [newResumeName, setNewResumeName] = useState('');
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
   const visibleSections = currentResume.sectionOrder.filter(
     s => !currentResume.hiddenSections.includes(s)
@@ -32,8 +34,31 @@ export function ResumePreview() {
     setDragging(null); setDragOver(null);
   };
 
-  const handlePrint = () => {
-    window.print();
+  const handlePrint = async () => {
+    if (!printRef.current) return;
+    setIsGeneratingPdf(true);
+    try {
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'pt',
+        format: 'letter'
+      });
+      
+      await doc.html(printRef.current, {
+        callback: function (doc) {
+          doc.save(`${profile.personal.name.replace(/\s+/g, '_')}_Resume.pdf`);
+        },
+        x: 0,
+        y: 0,
+        width: 612, // standard letter width in pt
+        windowWidth: 816, // width of our resume container
+        autoPaging: 'text',
+      });
+    } catch (e) {
+      console.error('PDF generation failed:', e);
+    } finally {
+      setIsGeneratingPdf(false);
+    }
   };
 
   const handleDuplicate = () => {
@@ -107,12 +132,13 @@ export function ResumePreview() {
           </button>
           <button
             onClick={handlePrint}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-surface-lowest text-white text-xs font-bold rounded-bento hover:bg-surface transition-colors"
+            disabled={isGeneratingPdf}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-surface-lowest text-white text-xs font-bold rounded-bento hover:bg-surface transition-colors disabled:opacity-50"
           >
-            <Download size={13} />
-            Download PDF
+            {isGeneratingPdf ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
+            {isGeneratingPdf ? 'Generating...' : 'Download PDF'}
           </button>
-          <p className="text-[10px] text-text-secondary/40 text-center">Print dialog → Save as PDF</p>
+          <p className="text-[10px] text-text-secondary/40 text-center">Export as standardized text PDF</p>
         </div>
       </div>
 
