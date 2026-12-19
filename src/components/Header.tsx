@@ -8,7 +8,7 @@ import { useProfile } from '../context/ProfileContext';
 import { exportProfilePackage } from '../lib/profilePackage';
 
 const VIEW_META: Record<AppView, { title: string; badge?: string }> = {
-  onboarding: { title: 'Welcome to Folio AI' },
+  onboarding: { title: 'Welcome to Folira AI' },
   resumes:    { title: 'Resumes Dashboard',     badge: 'Manage' },
   profile:    { title: 'Profile Editor',        badge: 'Data Core' },
   workspace:  { title: 'AI Workspace',          badge: 'Intelligence' },

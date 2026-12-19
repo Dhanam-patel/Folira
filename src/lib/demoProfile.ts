@@ -13,7 +13,7 @@ export const DEMO_PROFILE: Profile = {
     linkedin: 'https://linkedin.com/in/alexcarter',
     github: 'https://github.com/alexcarter',
     twitter: 'https://x.com/alexcarter',
-    portfolio: 'https://alexcarter.dev',
+    portfolira: 'https://alexcarter.dev',
     website: 'https://alexcarter.dev',
     location: 'San Francisco, CA',
     summary:

@@ -18,7 +18,7 @@ export function PersonalSection() {
           <Input label="Location"     value={p.location}  onChange={e => update('location', e.target.value)}  placeholder="San Francisco, CA" />
           <Input label="LinkedIn URL" value={p.linkedin}  onChange={e => update('linkedin', e.target.value)}  placeholder="https://linkedin.com/in/..." />
           <Input label="GitHub URL"   value={p.github}    onChange={e => update('github', e.target.value)}    placeholder="https://github.com/..." />
-          <Input label="Portfolio"    value={p.portfolio} onChange={e => update('portfolio', e.target.value)} placeholder="https://yoursite.com" />
+          <Input label="Portfolira"    value={p.portfolira} onChange={e => update('portfolira', e.target.value)} placeholder="https://yoursite.com" />
           <Input label="Twitter / X"  value={p.twitter}   onChange={e => update('twitter', e.target.value)}   placeholder="https://x.com/..." />
         </div>
       </div>

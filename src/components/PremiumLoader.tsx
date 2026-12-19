@@ -5,7 +5,7 @@ import { Grid } from 'lucide-react';
 const STATUS_MESSAGES = [
   "Building Your Career...",
   "Resume Intelligence Initializing...",
-  "Preparing Portfolio Engine..."
+  "Preparing Portfolira Engine..."
 ];
 
 export function PremiumLoader({ onComplete }: { onComplete: () => void }) {
@@ -15,14 +15,14 @@ export function PremiumLoader({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     // Only run once per session
-    const hasSeenLoader = sessionStorage.getItem('hasSeenFolioLoader');
+    const hasSeenLoader = sessionStorage.getItem('hasSeenFoliraLoader');
     if (hasSeenLoader) {
       setIsVisible(false);
       onComplete();
       return;
     }
 
-    sessionStorage.setItem('hasSeenFolioLoader', 'true');
+    sessionStorage.setItem('hasSeenFoliraLoader', 'true');
 
     // Sequence timing
     // Phase 1: 0-800ms (Assemble)

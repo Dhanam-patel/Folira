@@ -34,7 +34,7 @@ export function Sidebar() {
             <Grid size={18} className="text-surface-lowest" />
           </div>
           <div>
-            <span className="text-text-primary font-display font-bold text-xl tracking-tight uppercase">Folio AI</span>
+            <span className="text-text-primary font-display font-bold text-xl tracking-tight uppercase">Folira AI</span>
             <div className="text-primary text-[9px] font-bold uppercase tracking-[0.2em] mt-0.5">Built Block by Block</div>
           </div>
         </div>

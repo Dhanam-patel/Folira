@@ -14,7 +14,7 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   twitter: string;
-  portfolio: string;
+  portfolira: string;
   website: string;
   location: string;
   summary: string;
@@ -245,7 +245,7 @@ export const EMPTY_PROFILE: Profile = {
     linkedin: '',
     github: '',
     twitter: '',
-    portfolio: '',
+    portfolira: '',
     website: '',
     location: '',
     summary: '',

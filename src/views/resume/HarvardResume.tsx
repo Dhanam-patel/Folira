@@ -5,6 +5,7 @@ interface Props {
   profile: Profile;
   sectionOrder: SectionKey[];
   tailoredContent?: TailoredResumeContent | null;
+  showSummary?: boolean;
 }
 
 function formatDate(d?: string): string {
@@ -25,24 +26,24 @@ function formatRange(start?: string, end?: string, current?: boolean): string {
   return `${s} – ${e}`;
 }
 
-export function HarvardResume({ profile, sectionOrder, tailoredContent }: Props) {
+export function HarvardResume({ profile, sectionOrder, tailoredContent, showSummary = true }: Props) {
   const p = profile.personal;
   const summary = tailoredContent?.summary || p.summary;
 
   const linkElements = [
-    p.email ? <a href={`mailto:${p.email}`} style={{ color: 'inherit', textDecoration: 'none' }} key="email">{p.email}</a> : null,
-    p.phone ? <span key="phone">{p.phone}</span> : null,
-    p.linkedin ? <a href={p.linkedin} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="linkedin">LinkedIn</a> : null,
-    p.github ? <a href={p.github} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="github">GitHub</a> : null,
-    p.twitter ? <a href={p.twitter} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="twitter">Twitter</a> : null,
-    p.portfolio ? <a href={p.portfolio} style={{ color: 'inherit', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="portfolio">Portfolio</a> : null,
+    p.phone ? <span key="phone" style={{ color: '#0000EE' }}>{p.phone}</span> : null,
+    p.email ? <a href={`mailto:${p.email}`} style={{ color: '#0000EE', textDecoration: 'none' }} key="email">{p.email}</a> : null,
+    p.linkedin ? <a href={p.linkedin} style={{ color: '#0000EE', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="linkedin">LinkedIn</a> : null,
+    p.github ? <a href={p.github} style={{ color: '#0000EE', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="github">Github</a> : null,
+    p.twitter ? <a href={p.twitter} style={{ color: '#0000EE', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="twitter">X(Twitter)</a> : null,
+    p.portfolira ? <a href={p.portfolira} style={{ color: '#0000EE', textDecoration: 'none' }} target="_blank" rel="noreferrer" key="portfolira">Portfolira</a> : null,
   ].filter(Boolean);
 
   return (
-    <div className="harvard-resume bg-white shadow-lg" style={{ width: '816px', minHeight: '1056px', padding: '48px 56px', fontFamily: 'Times New Roman, Times, serif', fontSize: '11pt', lineHeight: '1.4', color: '#000' }}>
+    <div className="harvard-resume bg-white shadow-lg" style={{ width: '816px', minHeight: '1056px', padding: '44px 52px', fontFamily: "'Latin Modern Roman', 'LM Roman 10', 'CMU Serif', 'Times New Roman', Times, serif", fontSize: '9.5pt', lineHeight: '1.35', color: '#000' }}>
       <div className="text-center mb-3">
-        <h1 style={{ fontSize: '22pt', fontWeight: 'bold', letterSpacing: '0.04em', marginBottom: '2px' }}>{p.name || 'Your Name'}</h1>
-        <p style={{ fontSize: '9.5pt', color: '#333' }}>
+        <h1 style={{ fontSize: '25pt', fontWeight: 'bold', marginBottom: '2px', fontFamily: 'inherit' }}>{p.name || 'Your Name'}</h1>
+        <p style={{ fontSize: '9.5pt', color: '#000', marginTop: '2px' }}>
           {linkElements.map((el, i) => (
             <span key={i}>
               {el}
@@ -53,7 +54,7 @@ export function HarvardResume({ profile, sectionOrder, tailoredContent }: Props)
         {p.location && <p style={{ fontSize: '9.5pt', color: '#333' }}>{p.location}</p>}
       </div>
 
-      {summary && (
+      {showSummary && summary && (
         <div style={{ marginBottom: '10px' }}>
           <p style={{ fontSize: '10.5pt', lineHeight: '1.5', textAlign: 'justify' }}>{summary}</p>
         </div>
@@ -86,13 +87,10 @@ export function HarvardResume({ profile, sectionOrder, tailoredContent }: Props)
 
 function SectionDivider({ title }: { title: string }) {
   return (
-    <div style={{ marginTop: '14px', marginBottom: '6px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span style={{ fontSize: '11pt', fontVariant: 'small-caps', fontWeight: 'bold', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-          {title}
-        </span>
-        <div style={{ flex: 1, height: '0.5px', backgroundColor: '#000' }} />
-      </div>
+    <div style={{ marginTop: '11px', marginBottom: '5px', borderBottom: '1px solid #000', paddingBottom: '1px' }}>
+      <span style={{ fontSize: '15pt', fontVariant: 'small-caps', fontWeight: 'normal', letterSpacing: '0.03em' }}>
+        {title}
+      </span>
     </div>
   );
 }
@@ -102,6 +100,7 @@ function EducationSection({ profile }: { profile: Profile }) {
   return (
     <div>
       <SectionDivider title="Education" />
+      <div style={{ paddingLeft: '14px' }}>
       {profile.education.map(edu => (
         <div key={edu.id} style={{ marginBottom: '8px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -109,11 +108,11 @@ function EducationSection({ profile }: { profile: Profile }) {
             <span style={{ fontSize: '10pt' }}>{edu.location}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontStyle: 'italic', fontSize: '10pt' }}>
+            <span style={{ fontStyle: 'italic', fontSize: '9.5pt' }}>
               {[edu.degree, edu.field].filter(Boolean).join(' in ')}
               {edu.gpa ? `, GPA: ${edu.gpa}` : ''}
             </span>
-            <span style={{ fontSize: '10pt' }}>{formatRange(edu.startDate, edu.endDate, edu.current)}</span>
+            <span style={{ fontStyle: 'italic', fontSize: '9.5pt' }}>{formatRange(edu.startDate, edu.endDate, edu.current)}</span>
           </div>
           {edu.honors && <p style={{ fontSize: '10pt', marginTop: '1px' }}>{edu.honors}</p>}
           {edu.coursework.length > 0 && (
@@ -123,6 +122,7 @@ function EducationSection({ profile }: { profile: Profile }) {
           )}
         </div>
       ))}
+      </div>
     </div>
   );
 }
@@ -132,6 +132,7 @@ function ExperienceSection({ profile, tailoredContent }: { profile: Profile, tai
   return (
     <div>
       <SectionDivider title="Experience" />
+      <div style={{ paddingLeft: '14px' }}>
       {profile.experience.map(exp => {
         const tailored = tailoredContent?.experienceHighlights.find(h => h.id === exp.id);
         const responsibilities = tailored?.tailoredBullets || exp.responsibilities;
@@ -143,27 +144,31 @@ function ExperienceSection({ profile, tailoredContent }: { profile: Profile, tai
               <span style={{ fontSize: '10pt' }}>{formatRange(exp.startDate, exp.endDate, exp.current)}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <span style={{ fontStyle: 'italic', fontSize: '10pt' }}>{exp.company}</span>
-              <span style={{ fontSize: '10pt' }}>{exp.location}</span>
+              <span style={{ fontStyle: 'italic', fontSize: '9.5pt' }}>{exp.company}</span>
+              <span style={{ fontStyle: 'italic', fontSize: '9.5pt' }}>{exp.location}</span>
             </div>
-            <ul style={{ marginTop: '3px', paddingLeft: '16px', marginBottom: 0 }}>
+            <ul style={{ marginTop: '3px', paddingLeft: '18px', marginBottom: 0, listStyleType: 'disc' }}>
               {responsibilities.filter(Boolean).map((r, i) => (
-                <li key={i} style={{ fontSize: '10pt', marginBottom: '1px', lineHeight: '1.4' }}>{r}</li>
+                <li key={i} style={{ fontSize: '9.5pt', marginBottom: '1px', lineHeight: '1.35' }}>{r}</li>
               ))}
             </ul>
           </div>
         );
       })}
+      </div>
     </div>
   );
 }
 
 function ProjectsSection({ profile, tailoredContent }: { profile: Profile, tailoredContent?: TailoredResumeContent | null }) {
-  if (!profile.projects.length) return null;
+  const hasFeatured = profile.projects.some(p => p.featured);
+  const visibleProjects = hasFeatured ? profile.projects.filter(p => p.featured) : profile.projects;
+  if (!visibleProjects.length) return null;
   return (
     <div>
       <SectionDivider title="Projects" />
-      {profile.projects.map(proj => {
+      <div style={{ paddingLeft: '14px' }}>
+      {visibleProjects.map(proj => {
         const tailored = tailoredContent?.projectHighlights.find(h => h.id === proj.id);
         const summary = tailored?.tailoredSummary || proj.summary;
         const keyPoints = tailored?.keyPoints || [proj.outcomes].filter(Boolean);
@@ -173,28 +178,30 @@ function ProjectsSection({ profile, tailoredContent }: { profile: Profile, tailo
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontWeight: 'bold', fontSize: '10.5pt' }}>
                 {proj.name}
+              </span>
+              <span style={{ fontSize: '10pt' }}>
                 {(proj.demoUrl || proj.repoUrl) && (
-                  <span style={{ fontWeight: 'normal', fontSize: '9.5pt', color: '#0066cc' }}>
-                    {' '}
-                    {proj.demoUrl && <a href={proj.demoUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>Live</a>}
-                    {proj.demoUrl && proj.repoUrl && ' | '}
-                    {proj.repoUrl && <a href={proj.repoUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>Github</a>}
+                  <span style={{ fontWeight: 'normal', fontSize: '10pt', color: '#0000EE' }}>
+                    {proj.demoUrl && <a href={proj.demoUrl} target="_blank" rel="noreferrer" style={{ color: '#0000EE', textDecoration: 'none' }}>Live</a>}
+                    {proj.demoUrl && proj.repoUrl && <span style={{ color: '#000' }}> | </span>}
+                    {proj.repoUrl && <a href={proj.repoUrl} target="_blank" rel="noreferrer" style={{ color: '#0000EE', textDecoration: 'none' }}>Github</a>}
                   </span>
                 )}
+                {(proj.startDate || proj.endDate) && !(proj.demoUrl || proj.repoUrl) && (
+                  <span>{formatRange(proj.startDate, proj.endDate, proj.current)}</span>
+                )}
               </span>
-              {(proj.startDate || proj.endDate) && (
-                <span style={{ fontSize: '10pt' }}>{formatRange(proj.startDate, proj.endDate, proj.current)}</span>
-              )}
             </div>
-            <ul style={{ marginTop: '2px', paddingLeft: '16px', marginBottom: 0 }}>
-              {summary && <li style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{summary}</li>}
+            <ul style={{ marginTop: '2px', paddingLeft: '18px', marginBottom: 0, listStyleType: 'disc' }}>
+              {summary && <li style={{ fontSize: '9.5pt', lineHeight: '1.35', marginBottom: '1px' }}>{summary}</li>}
               {keyPoints.map((kp, i) => (
-                kp && kp !== summary ? <li key={i} style={{ fontSize: '10pt', lineHeight: '1.4', marginBottom: '1px' }}>{kp}</li> : null
+                kp && kp !== summary ? <li key={i} style={{ fontSize: '9.5pt', lineHeight: '1.35', marginBottom: '1px' }}>{kp}</li> : null
               ))}
             </ul>
           </div>
         );
       })}
+      </div>
     </div>
   );
 }
@@ -218,11 +225,13 @@ function SkillsSection({ profile, tailoredContent }: { profile: Profile, tailore
   return (
     <div>
       <SectionDivider title="Technical Skills" />
+      <div style={{ paddingLeft: '14px' }}>
       {groups.map(g => (
         <p key={g.label} style={{ fontSize: '10pt', lineHeight: '1.5', marginBottom: '2px' }}>
           <span style={{ fontWeight: 'bold' }}>{g.label}:</span> {g.items.join(', ')}
         </p>
       ))}
+      </div>
     </div>
   );
 }
@@ -232,6 +241,7 @@ function CertificationsSection({ profile }: { profile: Profile }) {
   return (
     <div>
       <SectionDivider title="Certifications" />
+      <div style={{ paddingLeft: '14px' }}>
       {profile.certifications.map(cert => (
         <div key={cert.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
           <span style={{ fontSize: '10pt' }}>
@@ -241,6 +251,7 @@ function CertificationsSection({ profile }: { profile: Profile }) {
           <span style={{ fontSize: '10pt' }}>{formatDate(cert.date)}</span>
         </div>
       ))}
+      </div>
     </div>
   );
 }

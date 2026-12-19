@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -14,8 +14,8 @@
     color-scheme: dark;
   }
   body { 
-    background: #09090b; 
-    color: #ffffff;
+    background: #0A0A0B; 
+    color: #F5F4F0;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -24,8 +24,8 @@
   }
   
   h1, h2, h3, h4, h5, h6, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Funnel Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.03em;
   }
 }
 
