@@ -19,6 +19,19 @@ const fadeUp = {
   }),
 };
 
+function SwapText({ children }: { children: string }) {
+  return (
+    <span className="relative inline-block overflow-hidden h-[1.25em] leading-[1.25em]">
+      <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+        {children}
+      </span>
+      <span className="block absolute left-0 top-full transition-transform duration-300 ease-out group-hover:-translate-y-full">
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLoading }: ConduitHeroProps) {
   const [activeInput, setActiveInput] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
@@ -72,7 +85,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
               onClick={onCreate}
               className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#FF5522] hover:bg-[#FF5522]/85 text-[#0A0A0B] text-sm font-semibold rounded-xl transition-all duration-200 shadow-glow-subtle"
             >
-              Build Resume
+              <SwapText>Build Resume</SwapText>
               <span className="w-8 h-8 rounded-lg bg-[#0A0A0B] text-[#FF5522] flex items-center justify-center">
                 <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:rotate-45" />
               </span>
@@ -137,7 +150,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
             onClick={onCreate}
             className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#FF5522] hover:bg-[#FF5522]/85 text-[#0A0A0B] text-sm font-semibold rounded-xl transition-all duration-200 shadow-glow-primary"
           >
-            Start from Scratch
+            <SwapText>Start from Scratch</SwapText>
             <span className="w-7 h-7 rounded-lg bg-[#0A0A0B] text-[#FF5522] flex items-center justify-center">
               <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:rotate-45" />
             </span>
@@ -146,7 +159,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
             onClick={onImport}
             className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#141416] hover:bg-[#141416]/75 text-[#F5F4F0] text-sm font-medium border border-[#242429] hover:border-[#36363D] rounded-xl transition-all duration-200"
           >
-            Import Existing Resume
+            <SwapText>Import Existing Resume</SwapText>
             <span className="w-7 h-7 rounded-lg bg-[#1E1E22] text-[#A1A1AA] group-hover:text-white flex items-center justify-center">
               <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:rotate-45" />
             </span>
@@ -432,7 +445,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
             onClick={onCreate}
             className="mt-7 w-full group inline-flex items-center justify-between pl-5 pr-2 py-2.5 bg-[#FF5522] hover:bg-[#FF5522]/85 text-[#0A0A0B] text-sm font-semibold rounded-xl transition-all duration-200"
           >
-            <span>Start tailoring your resume</span>
+            <SwapText>Start tailoring your resume</SwapText>
             <span className="w-8 h-8 rounded-lg bg-[#0A0A0B] text-[#FF5522] flex items-center justify-center">
               <ArrowUpRight size={15} strokeWidth={2.5} className="transition-transform duration-200 group-hover:rotate-45" />
             </span>
@@ -519,7 +532,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
           disabled={isDemoLoading}
           className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#141416] hover:bg-[#141416]/75 text-[#F5F4F0] text-sm font-medium border border-[#242429] hover:border-[#36363D] rounded-xl transition-all duration-200"
         >
-          {isDemoLoading ? 'Loading Demo...' : 'Explore demo'}
+          <SwapText>{isDemoLoading ? 'Loading Demo...' : 'Explore demo'}</SwapText>
           <span className="w-7 h-7 rounded-lg bg-[#1E1E22] text-[#A1A1AA] group-hover:text-white flex items-center justify-center">
             <ArrowUpRight size={15} strokeWidth={2.5} className="transition-transform duration-200 group-hover:rotate-45" />
           </span>
@@ -582,7 +595,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
           onClick={onCreate}
           className="mt-8 group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#141416] hover:bg-[#141416]/75 text-[#F5F4F0] text-sm font-medium border border-[#242429] hover:border-[#36363D] rounded-xl transition-all duration-200"
         >
-          Start building
+          <SwapText>Start building</SwapText>
           <span className="w-7 h-7 rounded-lg bg-[#1E1E22] text-[#A1A1AA] group-hover:text-white flex items-center justify-center">
             <ArrowUpRight size={15} strokeWidth={2.5} className="transition-transform duration-200 group-hover:rotate-45" />
           </span>
@@ -649,7 +662,7 @@ export function ConduitHero({ onCreate, onUpload, onImport, onLoadDemo, isDemoLo
           onClick={onCreate}
           className="mt-7 group inline-flex items-center gap-3 pl-5 pr-2 py-2 bg-[#FF5522] hover:bg-[#FF5522]/85 text-[#0A0A0B] text-sm font-semibold rounded-xl transition-all duration-200 shadow-glow-primary"
         >
-          Open Folira
+          <SwapText>Open Folira</SwapText>
           <span className="w-8 h-8 rounded-lg bg-[#0A0A0B] text-[#FF5522] flex items-center justify-center">
             <ArrowUpRight size={15} strokeWidth={2.5} className="transition-transform duration-200 group-hover:rotate-45" />
           </span>
